@@ -1,55 +1,191 @@
-"""Generate README.md from data/papers_classified.json (run: python build_readme.py)."""
-import json, re
+"""Generate README.md (awesome-mmsearch table style) from data/papers_classified.json.
+
+Run: python3 build_readme.py
+- Lists all survey-cited papers (360) directly in clean Markdown tables with
+  color-coded venue badges and PDF/Code/Project links (staying well under
+  GitHub's 512 KB README rendering limit).
+- Keeps the full corpus (1,173 papers) synced to website/assets/data.js for
+  the interactive Project Page explorer.
+"""
+import json
+import re
+import urllib.parse
 from pathlib import Path
+
 ROOT = Path(__file__).resolve().parent
-P = json.load(open(ROOT / 'data/papers_classified.json'))
+P = json.loads((ROOT / 'data/papers_classified.json').read_text(encoding='utf-8'))
+CITED = [p for p in P if p.get('cited')]
+
+PAGES_URL = 'https://dmmm1997.github.io/awesome-multimodal-perception/'
+GUIDE_URL = PAGES_URL + 'survey_guide.html'
+EXPLORER_URL = PAGES_URL + '#papers'
 
 SECTIONS = [
-    ('🧱 Base Models', 'base-models', [('S', 'Specialist & Foundation Models', 'Pre-LLM and non-LLM grounding models, promptable segmenters and open-set detectors.')]),
-    ('🔗 Output Interfaces (Link)', 'output-interfaces-link', [
+    ('🧱 Base Models', [('S', 'Specialist & Foundation Models', 'Pre-LLM and non-LLM grounding models, promptable segmenters and open-set detectors.')]),
+    ('🔗 Output Interfaces (Link)', [
         ('A', 'A · Emit: Geometry as Tokens', 'Coordinates, points, polygons or mask codebook tokens written by the language model.'),
         ('B', 'B · Project: Latent into a Dense Decoder', '[SEG]-style bridge tokens and query decoders that drive SAM-like decoders.'),
         ('C', 'C · Read: Decoder-Free Readout', 'Geometry read from attention maps or patch features, with no external decoder.'),
-        ('D', 'D · Delegate: Tool Orchestration', 'The language model plans and calls segmenters, trackers, detectors or search.')]),
-    ('🎯 Training & Inference (Learn, Loop)', 'training--inference-learn-loop', [('R', 'Reward Training & Active Perception', 'RL with verifiable geometric rewards; zoom, seek and look-again policies.')]),
-    ('📊 Evaluation', 'evaluation', [('E', 'Datasets & Benchmarks', 'Datasets, benchmarks, evaluation studies and surveys.')]),
+        ('D', 'D · Delegate: Tool Orchestration', 'The language model plans and calls segmenters, trackers, detectors or search.'),
+    ]),
+    ('🎯 Training & Inference (Learn, Loop)', [('R', 'Reward Training & Active Perception', 'RL with verifiable geometric rewards; zoom, seek and look-again policies.')]),
+    ('📊 Evaluation', [('E', 'Datasets & Benchmarks', 'Datasets, benchmarks, evaluation studies and surveys.')]),
 ]
-SCENES = [('image', 'Image'), ('video', 'Video'), ('3d', '3D'), ('audio', 'Audio–Visual'), ('gui', 'GUI'),
-          ('remote', 'Remote Sensing'), ('medical', 'Medical'), ('embodied', 'Embodied'), ('general', 'General')]
+
+SCENES = [
+    ('image', 'Image'), ('video', 'Video'), ('3d', '3D'), ('audio', 'Audio–Visual'),
+    ('gui', 'GUI'), ('remote', 'Remote Sensing'), ('medical', 'Medical'),
+    ('embodied', 'Embodied'), ('general', 'General'),
+]
+
+VENUE_LEGEND = (
+    '> **Venue Legend:**&nbsp; '
+    '<img src="https://img.shields.io/badge/ML-NeurIPS%20%C2%B7%20ICLR%20%C2%B7%20ICML-1F3A5F?style=flat-square&labelColor=334155" height="17" alt="ML">&nbsp;'
+    '<img src="https://img.shields.io/badge/CV-CVPR%20%C2%B7%20ICCV%20%C2%B7%20ECCV-2A6F4E?style=flat-square&labelColor=334155" height="17" alt="CV">&nbsp;'
+    '<img src="https://img.shields.io/badge/NLP-ACL%20%C2%B7%20EMNLP%20%C2%B7%20NAACL-7A3E65?style=flat-square&labelColor=334155" height="17" alt="NLP">&nbsp;'
+    '<img src="https://img.shields.io/badge/AI%20%C2%B7%20MM%20%C2%B7%20Journals-AAAI%20%C2%B7%20MM%20%C2%B7%20TPAMI%20%C2%B7%20IJCV-8A5E2B?style=flat-square&labelColor=334155" height="17" alt="AI/MM/Journals">&nbsp;'
+    '<img src="https://img.shields.io/badge/Preprint-arXiv-64748B?style=flat-square&labelColor=475569" height="17" alt="Preprint">'
+)
 
 
-def badge(v):
-    t = v.replace('-', '--').replace(' ', '_')
-    col = 'lightgrey' if v.lower().startswith('arxiv') else '1F3A5F'
-    return f'![{v}](https://img.shields.io/badge/{t}-{col})'
+def _shield_escape(s: str) -> str:
+    return urllib.parse.quote(s.replace('-', '--').replace('_', '__').replace(' ', '_'), safe='_')
 
 
-def anchor(s):
+def venue_color(name: str) -> str:
+    n = name.upper()
+    if 'NEURIPS' in n or 'TMLR' in n:
+        return '1F3A5F'
+    if 'ICLR' in n:
+        return '3B4E8A'
+    if 'ICML' in n:
+        return '1D6A77'
+    if any(k in n for k in ('CVPR', 'ICCV', 'ECCV', 'WACV', '3DV', 'SIGGRAPH', 'MICCAI', 'BMVC')):
+        return '2A6F4E'
+    if 'FINDINGS' in n:
+        return '965D82'
+    if any(k in n for k in ('ACL', 'EMNLP', 'NAACL', 'EACL', 'COLING')):
+        return '7A3E65'
+    return '8A5E2B'
+
+
+def venue_badge(p: dict) -> str:
+    v = (p.get('venue') or '').strip()
+    if not v or v.lower().startswith('arxiv'):
+        # Prefer YY.MM from date (YYYY-MM-DD) or arXiv id (YYMM.xxxxx)
+        ym = ''
+        d = p.get('date') or ''
+        m = re.match(r'^20(\d{2})-(\d{2})', d)
+        if m:
+            ym = f'{m.group(1)}.{m.group(2)}'
+            alt = f'arXiv 20{m.group(1)}.{m.group(2)}'
+        else:
+            m2 = re.match(r'^(\d{2})(\d{2})\.', str(p.get('id', '')))
+            if m2:
+                ym = f'{m2.group(1)}.{m2.group(2)}'
+                alt = f'arXiv 20{m2.group(1)}.{m2.group(2)}'
+            else:
+                ym = str(p.get('year') or 'preprint')
+                alt = f'arXiv {ym}'
+        return (
+            f'<img src="https://img.shields.io/badge/arXiv-{_shield_escape(ym)}-64748B'
+            f'?style=flat-square&labelColor=475569" height="18" alt="{alt}">'
+        )
+
+    m = re.match(r'^(.+?)\s+(20\d{2})$', v)
+    if m:
+        vname, vyr = m.group(1).strip(), m.group(2)
+        col = venue_color(vname)
+        return (
+            f'<img src="https://img.shields.io/badge/{_shield_escape(vname)}-{vyr}-{col}'
+            f'?style=flat-square&labelColor=334155" height="18" alt="{v}">'
+        )
+    col = venue_color(v)
+    return (
+        f'<img src="https://img.shields.io/badge/{_shield_escape(v)}-{col}'
+        f'?style=flat-square" height="18" alt="{v}">'
+    )
+
+
+def links_cell(p: dict) -> str:
+    parts = []
+    url = (p.get('url') or '').strip()
+    m_arx = re.search(r'arxiv\.org/abs/(\d{4}\.\d{4,5})', url)
+    if m_arx:
+        pdf_url = f'https://arxiv.org/pdf/{m_arx.group(1)}'
+        parts.append(
+            f'<a href="{pdf_url}"><img src="https://img.shields.io/badge/PDF-B31B1B'
+            f'?style=flat-square&logo=arxiv&logoColor=white" height="18" alt="PDF"></a>'
+        )
+    elif url:
+        parts.append(
+            f'<a href="{url}"><img src="https://img.shields.io/badge/Paper-1F3A5F'
+            f'?style=flat-square" height="18" alt="Paper"></a>'
+        )
+
+    code = (p.get('code') or '').strip()
+    if code:
+        if 'github.com' in code.lower():
+            parts.append(
+                f'<a href="{code}"><img src="https://img.shields.io/badge/Code-24292F'
+                f'?style=flat-square&logo=github&logoColor=white" height="18" alt="Code"></a>'
+            )
+        elif 'huggingface.co' in code.lower():
+            parts.append(
+                f'<a href="{code}"><img src="https://img.shields.io/badge/Data-C4831D'
+                f'?style=flat-square&logo=huggingface&logoColor=white" height="18" alt="HF"></a>'
+            )
+        else:
+            parts.append(
+                f'<a href="{code}"><img src="https://img.shields.io/badge/Project-2E7D74'
+                f'?style=flat-square" height="18" alt="Project"></a>'
+            )
+    return '&nbsp;'.join(parts)
+
+
+def paper_cell(p: dict) -> str:
+    short = (p.get('short') or '').strip().replace('|', '\\|')
+    title = (p.get('title') or '').strip().replace('|', '\\|')
+    url = (p.get('url') or '').strip()
+    # Format identically to awesome-mmsearch:
+    # [**Short**](url): Rest   if title starts with "Short:"
+    # [**Short**](url)         if title == Short
+    # [**Short**](url) — Title otherwise
+    if title.lower().startswith(short.lower() + ':'):
+        rest = title[len(short) + 1:].strip()
+        return f'[**{short}**]({url}): {rest}'
+    if title.lower() == short.lower():
+        return f'[**{short}**]({url})'
+    return f'[**{short}**]({url}) — {title}'
+
+
+def anchor(s: str) -> str:
     s = s.lower()
     s = re.sub(r'[^\w\s-]', '', s)
     return s.replace(' ', '-')
 
 
-def item(p):
-    code = f' [[code]]({p["code"]})' if p.get('code') else ''
-    return f'- **{p["short"]}**: [{p["title"]}]({p["url"]}) {badge(p["venue"])}{code}'
+def table_row(p: dict) -> str:
+    return f'| {paper_cell(p)} | {venue_badge(p)} | {links_cell(p)} |'
 
 
 toc, body = [], []
-for title, anc, fams in SECTIONS:
+for title, fams in SECTIONS:
     toc.append(f'  - [{title}](#{anchor(title)})')
     body.append(f'### {title}\n')
     for code, sub, desc in fams:
-        ps = [p for p in P if p['family'] == code]
+        ps = [p for p in CITED if p['family'] == code]
         toc.append(f'    - [{sub}](#{anchor(sub)})')
         body.append(f'#### {sub}\n*{desc}*\n')
         for sk, sn in SCENES:
-            grp = sorted([p for p in ps if p['scene'] == sk], key=lambda p: p['date'], reverse=True)
+            grp = sorted([p for p in ps if p['scene'] == sk], key=lambda x: x.get('date', ''), reverse=True)
             if not grp:
                 continue
-            body.append(f'<details{" open" if sk in ("image", "video") else ""}><summary><b>{sn}</b> ({len(grp)})</summary>\n')
-            body += [item(p) for p in grp]
-            body.append('\n</details>\n')
+            body.append(f'##### {sn} ({len(grp)})\n')
+            body.append('| Paper | Venue | Links |')
+            body.append('| :--- | :---: | :--- |')
+            body.extend(table_row(p) for p in grp)
+            body.append('')
 
 README = f'''<div align="center">
 
@@ -60,8 +196,8 @@ README = f'''<div align="center">
 **Ming Dai**
 
 [![Paper](https://img.shields.io/badge/📄_Paper-PDF-1F3A5F?style=flat-square)](Multimodal_Grounded_Perception_Survey.pdf)
-[![Project Page](https://img.shields.io/badge/🌐_Project_Page-Website-2D6CB5?style=flat-square)](https://dmmm1997.github.io/awesome-multimodal-perception/)
-[![Interactive Guide](https://img.shields.io/badge/📖_Interactive_Guide-EN%2F中文-7B5CC4?style=flat-square)](https://dmmm1997.github.io/awesome-multimodal-perception/survey_guide.html)
+[![Project Page](https://img.shields.io/badge/🌐_Project_Page-Website-2D6CB5?style=flat-square)]({PAGES_URL})
+[![Interactive Guide](https://img.shields.io/badge/📖_Interactive_Guide-EN%2F中文-7B5CC4?style=flat-square)]({GUIDE_URL})
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 ![Updated](https://img.shields.io/badge/Updated-2026.12-2E7D74?style=flat-square)
 
@@ -71,7 +207,7 @@ This repository accompanies our survey on **multimodal grounded perception**: an
 
 ## 📢 News
 
-- **2026.12**: We release the survey, the curated paper list, the [project page](https://dmmm1997.github.io/awesome-multimodal-perception/), and the [interactive bilingual guide (EN/中文)](https://dmmm1997.github.io/awesome-multimodal-perception/survey_guide.html).
+- **2026.12**: We release the survey, the curated paper list, the [project page]({PAGES_URL}), and the [interactive bilingual guide (EN/中文)]({GUIDE_URL}).
 
 ## 📑 Contents
 
@@ -107,7 +243,9 @@ Grounded perception asks a model to answer a language or multimodal query with g
 
 ## 📄 Paper List
 
-Papers are organized by the survey taxonomy and, within each family, by setting, newest first. Each work is placed under its primary contribution. Venue badges refer to the published version where one exists; otherwise the arXiv preprint is listed. The full machine-readable list is in [`data/papers_classified.json`](data/papers_classified.json).
+Below are all **{len(CITED)} papers cited in the survey**, organized by taxonomy and scene, newest first. Each work is placed under its primary contribution. Venue badges refer to the published version where one exists; otherwise the arXiv preprint is listed. For the full **{len(P):,}-paper corpus** with live search and filtering, browse the [interactive paper explorer]({EXPLORER_URL}) or [`data/papers_classified.json`](data/papers_classified.json).
+
+{VENUE_LEGEND}
 
 {chr(10).join(body)}
 ## 🤝 Contributing
@@ -127,11 +265,13 @@ If you find this survey or repository useful, please cite:
 }}
 ```
 '''
-(ROOT / 'README.md').write_text(README)
-print('README lines', README.count('\n'))
 
-# keep the website data in sync (sibling ../website/assets/data.js if present)
+readme_path = ROOT / 'README.md'
+readme_path.write_text(README, encoding='utf-8')
+print(f'README written: {README.count(chr(10))} lines, {len(README.encode("utf-8")):,} bytes ({len(CITED)} cited papers listed)')
+
+# Keep website data in sync (full corpus)
 for target in (ROOT / 'website/assets/data.js', ROOT.parent / 'website/assets/data.js'):
     if target.parent.exists():
-        target.write_text('window.MGP_PAPERS = ' + json.dumps(P, ensure_ascii=False) + ';\n')
+        target.write_text('window.MGP_PAPERS = ' + json.dumps(P, ensure_ascii=False) + ';\n', encoding='utf-8')
         print('website data synced:', target)
