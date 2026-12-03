@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>From Semantics to Geometry — Interactive Survey Guide (EN / 中文)</title>
+<meta name="description" content="Interactive bilingual (EN/ZH) project homepage for From Semantics to Geometry: A Technical Survey of Multimodal Grounded Perception. Four-stage taxonomy (Look, Link, Learn, Loop), 6 Link designs, empirical trends across 1,167 works, and open problems."/>
+<link rel="icon" href="assets/logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ==========================================================================
+   LUMINOUS OPTICAL GALLERY (LIGHT DEFAULT) & OBSIDIAN (DARK)
+   ========================================================================== */
+:root {
+  --bg: #FCFDFE;
+  --bg-elev: #F4F7FB;
+  --surface: #FFFFFF;
+  --surface-2: #EEF3FA;
+  --surface-glass: rgba(252, 253, 254, 0.90);
+  --ink: #0D172A;
+  --ink-2: #2C3A54;
+  --muted: #56657F;
+  --faint: #7E8DA6;
+  --line: rgba(15, 28, 56, 0.09);
+  --line-strong: rgba(15, 28, 56, 0.19);
+
+  --cyan: #0F766E;
+  --cyan-soft: rgba(15, 118, 110, 0.10);
+  --blue: #1D4ED8;
+  --blue-soft: rgba(29, 78, 216, 0.10);
+  --gold: #B45309;
+  --gold-soft: rgba(180, 83, 9, 0.10);
+  --violet: #6D28D9;
+  --violet-soft: rgba(109, 40, 217, 0.10);
+  --rose: #BE185D;
+  --rose-soft: rgba(190, 24, 93, 0.10);
+  --emerald: #059669;
+  --emerald-soft: rgba(5, 150, 105, 0.10);
+
+  --hero-grad: linear-gradient(96deg, #1D4ED8 0%, #0F766E 52%, #BE185D 100%);
+  --primary-grad: linear-gradient(135deg, #0F172A 0%, #1D4ED8 100%);
+  --primary-fg: #FFFFFF;
+  --primary-shadow: 0 8px 22px rgba(29, 78, 216, 0.22);
+
+  --fig-plate: #FFFFFF;
+  --shadow: 0 18px 46px rgba(15, 23, 42, 0.09);
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+
+  --serif: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  --sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #070B14;
+  --bg-elev: #0C1222;
+  --surface: #10182B;
+  --surface-2: #152038;
+  --surface-glass: rgba(16, 24, 43, 0.84);
+  --ink: #F2F6FC;
+  --ink-2: #C8D4E6;
+  --muted: #8B9BB6;
+  --faint: #5C6D8A;
+  --line: rgba(148, 175, 224, 0.14);
+  --line-strong: rgba(148, 175, 224, 0.28);
+
+  --cyan: #2DD4BF;
+  --cyan-soft: rgba(45, 212, 191, 0.13);
+  --blue: #60A5FA;
+  --blue-soft: rgba(96, 165, 250, 0.14);
+  --gold: #F5B74C;
+  --gold-soft: rgba(245, 183, 76, 0.13);
+  --violet: #A78BFA;
+  --violet-soft: rgba(167, 139, 250, 0.14);
+  --rose: #FB7185;
+  --rose-soft: rgba(251, 113, 133, 0.14);
+  --emerald: #34D399;
+  --emerald-soft: rgba(52, 211, 153, 0.12);
+
+  --hero-grad: linear-gradient(96deg, #60A5FA 0%, #2DD4BF 52%, #FB7185 100%);
+  --primary-grad: linear-gradient(135deg, #2DD4BF 0%, #3B82F6 100%);
+  --primary-fg: #06101F;
+  --primary-shadow: 0 8px 24px rgba(45, 212, 191, 0.22);
+
+  --fig-plate: #F8FAFC;
+  --shadow: 0 20px 54px rgba(0, 0, 0, 0.48);
+  --shadow-sm: 0 6px 22px rgba(0, 0, 0, 0.28);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 15.5px; }
+body {
+  background: var(--bg); color: var(--ink-2); font-family: var(--sans);
+  line-height: 1.68; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  transition: background .25s ease, color .25s ease;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background:
+    radial-gradient(940px 480px at 12% -10%, rgba(29, 78, 216, 0.065), transparent 60%),
+    radial-gradient(840px 460px at 88% 0%, rgba(15, 118, 110, 0.065), transparent 58%),
+    radial-gradient(760px 440px at 52% 100%, rgba(190, 24, 93, 0.04), transparent 62%);
+}
+[data-theme="dark"] body::before {
+  background:
+    radial-gradient(900px 520px at 14% -8%, rgba(45, 212, 191, 0.09), transparent 62%),
+    radial-gradient(840px 500px at 88% 6%, rgba(96, 165, 250, 0.10), transparent 60%),
+    radial-gradient(760px 480px at 50% 96%, rgba(251, 113, 133, 0.06), transparent 65%);
+}
+img { max-width: 100%; display: block; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, .mono { font-family: var(--mono); }
+
+/* TOP NAV */
+.nav-wrap {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--surface-glass); backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  max-width: 1180px; margin: 0 auto; padding: 11px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--ink); font-family: var(--serif); font-weight: 700; font-size: 16px;
+  white-space: nowrap;
+}
+.nav-brand:hover { text-decoration: none; }
+.nav-brand img { width: 26px; height: 26px; border-radius: 6px; object-fit: contain; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  padding: 5px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 500;
+  color: var(--muted); transition: all .16s; white-space: nowrap;
+}
+.nav-links a:hover { color: var(--ink); background: var(--surface-2); text-decoration: none; }
+.nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.pill-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  cursor: pointer; font-family: var(--sans); transition: all .18s; white-space: nowrap;
+}
+.pill-btn:hover { border-color: var(--cyan); color: var(--ink); text-decoration: none; transform: translateY(-1px); }
+.mini-switch {
+  display: inline-flex; padding: 2px; border-radius: 999px; flex-shrink: 0;
+  background: var(--bg-elev); border: 1px solid var(--line-strong);
+}
+.mini-switch button {
+  border: none; background: transparent; color: var(--muted); white-space: nowrap;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+  padding: 4px 9px; border-radius: 999px; cursor: pointer; transition: all .16s;
+}
+.mini-switch button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14); }
+
+/* MAIN LAYOUT */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+section.band { padding: 44px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
+section.band:last-of-type { border-bottom: none; }
+.band-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 14px; margin-bottom: 20px;
+}
+.band-eyebrow {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--cyan); margin-bottom: 4px;
+}
+.band-head h2 {
+  font-family: var(--serif); font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 700; color: var(--ink); letter-spacing: -0.015em; line-height: 1.25;
+}
+.band-note { font-size: 13.5px; color: var(--muted); max-width: 540px; }
+
+/* HERO */
+.hero { padding: 40px 0 36px; border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 34px; align-items: center; }
+.meta-line {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 12px; color: var(--muted);
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line-strong); margin-bottom: 14px;
+}
+.meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.hero h1 {
+  font-family: var(--serif); font-weight: 700; color: var(--ink);
+  font-size: clamp(32px, 4.1vw, 48px); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 10px;
+}
+.hero h1 .grad { background: var(--hero-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-sub { font-family: var(--serif); font-size: 17px; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
+.hero-author { font-size: 14.5px; color: var(--ink); font-weight: 600; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hero-author span { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.hero-abstract { font-size: 14.4px; color: var(--ink-2); line-height: 1.75; margin-bottom: 20px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.act-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+  transition: all .18s; cursor: pointer; font-family: var(--sans);
+}
+.act-btn:hover { border-color: var(--cyan); transform: translateY(-1px); text-decoration: none; }
+.act-btn.primary { background: var(--primary-grad); color: var(--primary-fg); border-color: transparent; box-shadow: var(--primary-shadow); }
+.act-btn.primary:hover { filter: brightness(1.07); }
+
+/* HERO VISUAL */
+.hero-visual {
+  position: relative; border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--line-strong); background: var(--fig-plate); box-shadow: var(--shadow);
+  padding: 10px 10px 46px;
+}
+.hero-visual img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 10px; cursor: zoom-in; }
+.hero-overlay {
+  position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.hero-loop-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.hl-chip {
+  font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+  background: var(--bg-elev); border: 1px solid var(--line-strong); color: var(--ink);
+}
+[data-theme="dark"] .hl-chip { background: rgba(11, 18, 34, 0.88); color: #E2ECF9; border-color: rgba(148,175,224,0.28); }
+.hl-chip em { font-style: normal; margin-right: 4px; color: var(--blue); }
+.hl-chip.c2 em { color: var(--cyan); }
+.hl-chip.c3 em { color: var(--gold); }
+.hl-chip.c4 em { color: var(--rose); }
+.hero-fig-link {
+  font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line-strong);
+  padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+.hero-fig-link:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* 3 POSITIONS STRIP */
+.theses-strip { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.theses-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.thesis-pill {
+  text-align: left; padding: 11px 14px; border-radius: 11px;
+  background: var(--surface); border: 1px solid var(--line);
+  cursor: pointer; font-family: var(--sans); transition: all .18s;
+}
+.thesis-pill:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.thesis-pill.active { background: var(--surface-2); border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan-soft), var(--shadow-sm); }
+.thesis-pill .tp-num { font-family: var(--mono); font-size: 10.5px; color: var(--cyan); font-weight: 600; }
+.thesis-pill .tp-title { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-top: 2px; line-height: 1.35; }
+.thesis-readout {
+  margin-top: 10px; padding: 12px 16px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--cyan);
+  box-shadow: var(--shadow-sm); font-size: 13.8px; color: var(--ink-2);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.thesis-readout code {
+  font-size: 12px; color: var(--gold); background: var(--gold-soft);
+  padding: 4px 10px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; font-weight: 600;
+}
+
+/* SEGMENTED SWITCHERS & STAGE CARDS */
+.seg-bar {
+  display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px;
+  background: var(--bg-elev); border: 1px solid var(--line);
+}
+.seg-btn {
+  padding: 7px 13px; border-radius: 8px; border: 1px solid transparent;
+  background: transparent; color: var(--muted); font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: var(--sans); transition: all .16s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn.active { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+[data-theme="dark"] .seg-btn.active { background: var(--surface-2); }
+.seg-btn .sn { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
+
+.stage-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 24px; box-shadow: var(--shadow-sm); animation: stageIn .18s ease;
+}
+@keyframes stageIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+.split-2 { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 24px; align-items: start; }
+
+/* INTERACTIVE SVG TAXONOMY & INSPECTORS */
+.tax-svg-box { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 10px; margin-bottom: 14px; }
+.svg-node { cursor: pointer; transition: opacity .16s ease; }
+.svg-node:hover .node-box { filter: brightness(0.98); stroke-width: 1.8; }
+[data-theme="dark"] .svg-node:hover .node-box { filter: brightness(1.12); }
+.svg-subrow { cursor: pointer; }
+.svg-subrow:hover rect { opacity: 1 !important; }
+.tax-inspector {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  padding: 13px 16px; border-radius: 12px; background: var(--surface-2);
+  border: 1px solid var(--line); border-left: 3.5px solid var(--tc, var(--cyan));
+}
+.tax-insp-main { flex: 1; min-width: 260px; }
+.tax-insp-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.tax-insp-top strong { font-family: var(--serif); font-size: 16.5px; color: var(--ink); }
+.tax-insp-q { font-size: 13px; color: var(--muted); margin-bottom: 9px; }
+.tax-sub-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tax-sub-chip {
+  font-size: 12px; padding: 4px 10px; border-radius: 7px;
+  background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-2);
+  cursor: pointer; font-family: var(--sans); transition: all .14s;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.tax-sub-chip span { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--tc, var(--cyan)); }
+.tax-sub-chip:hover { border-color: var(--tc, var(--cyan)); color: var(--ink); transform: translateY(-1px); }
+.tax-insp-acts { display: flex; flex-direction: column; gap: 7px; align-items: flex-end; }
+
+.chart-split { display: grid; grid-template-columns: 1.32fr 0.98fr; gap: 18px; align-items: start; }
+.chart-canvas { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; }
+.chart-hint { font-size: 11.8px; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.insp-card {
+  background: var(--bg-elev); border: 1px solid var(--line); border-radius: 13px;
+  padding: 18px 18px 15px; display: flex; flex-direction: column; gap: 12px; animation: stageIn .16s ease;
+}
+.insp-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.insp-card h4 { font-family: var(--serif); font-size: 18.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.insp-body { font-size: 13.8px; color: var(--ink-2); line-height: 1.66; }
+.insp-box {
+  padding: 10px 13px; border-radius: 9px; font-size: 12.8px; line-height: 1.56; color: var(--ink-2);
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--gold);
+}
+.insp-box.emerald { border-left-color: var(--emerald); }
+.insp-box strong { color: var(--ink); }
+.insp-lev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.insp-lev div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; text-align: center; }
+.insp-lev span { display: block; font-size: 10.5px; color: var(--muted); }
+.insp-lev b { font-family: var(--mono); font-size: 12.5px; }
+.insp-nav { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); }
+.insp-nav .mono { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.coord-svg-box { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 8px; margin-bottom: 12px; }
+
+/* KICKERS, CARDS, SUBSECTIONS */
+.stage-kicker {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.stage-kicker h3 { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); }
+.tag {
+  display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600;
+  padding: 3px 9px; border-radius: 6px; background: var(--surface-2); color: var(--muted);
+  border: 1px solid var(--line);
+}
+.tag.cyan { background: var(--cyan-soft); color: var(--cyan); border-color: transparent; }
+.tag.blue { background: var(--blue-soft); color: var(--blue); border-color: transparent; }
+.tag.gold { background: var(--gold-soft); color: var(--gold); border-color: transparent; }
+.tag.violet { background: var(--violet-soft); color: var(--violet); border-color: transparent; }
+.tag.rose { background: var(--rose-soft); color: var(--rose); border-color: transparent; }
+.tag.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: transparent; }
+
+.lead-stmt {
+  font-size: 14px; color: var(--ink); line-height: 1.7;
+  padding: 11px 15px; border-radius: 10px;
+  background: var(--surface-2); border-left: 3px solid var(--accent, var(--cyan)); margin-bottom: 14px;
+}
+
+.subsec-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.subsec-btn {
+  padding: 6px 12px; border-radius: 9px; font-size: 12.6px; font-weight: 600;
+  border: 1px solid var(--line-strong); background: var(--bg-elev); color: var(--muted);
+  cursor: pointer; font-family: var(--sans); transition: all .15s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.subsec-btn:hover { color: var(--ink); border-color: var(--cyan); }
+.subsec-btn.active { background: var(--cyan-soft); color: var(--ink); border-color: var(--cyan); }
+.subsec-btn span.sid { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
+
+.sc-list { display: flex; flex-direction: column; gap: 9px; }
+.sc-card { padding: 12px 14px; border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--line); }
+.sc-card .sc-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.sc-card .sc-h b { font-size: 14px; color: var(--ink); font-weight: 600; }
+.sc-card p { font-size: 13.4px; color: var(--ink-2); line-height: 1.62; }
+.sc-card .sc-ev {
+  margin-top: 6px; font-size: 12.4px; color: var(--muted);
+  padding-top: 6px; border-top: 1px dashed var(--line);
+}
+.sc-card .sc-ev strong { color: var(--cyan); font-weight: 600; }
+
+.eq-block { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; }
+.eq-block .eq-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.6px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+.eq-line { font-family: var(--mono); font-size: 13px; color: var(--ink); overflow-x: auto; padding: 5px 0; white-space: nowrap; }
+.eq-line .c-c { color: var(--cyan); font-weight: 600; }
+.eq-line .c-b { color: var(--blue); font-weight: 600; }
+.eq-line .c-g { color: var(--gold); font-weight: 600; }
+.eq-line .c-v { color: var(--violet); font-weight: 600; }
+.eq-line .c-r { color: var(--rose); font-weight: 600; }
+.eq-desc { font-size: 12.7px; color: var(--muted); line-height: 1.56; }
+
+/* FIGURE PLATES & VIZ CARDS */
+.fig-plate {
+  background: var(--fig-plate); border-radius: 12px; padding: 10px;
+  border: 1px solid var(--line-strong); cursor: zoom-in; position: relative;
+  overflow: hidden; transition: transform .2s ease;
+}
+.fig-plate:hover { transform: translateY(-2px); }
+.fig-plate img { width: 100%; max-height: 340px; object-fit: contain; margin: 0 auto; }
+.zoom-pill {
+  position: absolute; right: 10px; bottom: 10px;
+  font-family: var(--mono); font-size: 10.5px; padding: 3px 9px; border-radius: 999px;
+  background: rgba(7, 11, 20, 0.80); color: #E2ECF9; pointer-events: none;
+}
+.fig-cap { font-size: 12.4px; color: var(--muted); margin-top: 8px; line-height: 1.56; }
+
+.mbar-wrap { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.mbar-head { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.mbar-row { display: grid; grid-template-columns: 168px 1fr 78px; gap: 10px; align-items: center; margin-bottom: 8px; font-size: 12.3px; }
+.mbar-row:last-child { margin-bottom: 0; }
+.mbar-lbl { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mbar-track { position: relative; height: 11px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.mbar-fill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 999px; }
+.mbar-val { font-family: var(--mono); font-size: 11.5px; text-align: right; color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+.viz-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; animation: stageIn .18s ease; }
+.viz-svg { width: 100%; height: auto; display: block; }
+.viz-cap { font-size: 12px; color: var(--muted); margin-top: 9px; line-height: 1.54; }
+
+.mini-tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; background: var(--bg-elev); }
+table.mini-tbl { width: 100%; border-collapse: collapse; font-size: 12.4px; }
+table.mini-tbl th { text-align: left; padding: 9px 10px; color: var(--muted); font-size: 11px; font-family: var(--mono); border-bottom: 1px solid var(--line-strong); background: var(--surface-2); white-space: nowrap; }
+table.mini-tbl td { padding: 8px 10px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+table.mini-tbl tr:last-child td { border-bottom: none; }
+table.mini-tbl td strong { color: var(--ink); }
+.hm-dot { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; font-family: var(--mono); font-size: 11px; font-weight: 700; }
+.hm-y { background: var(--emerald-soft); color: var(--emerald); }
+.hm-n { background: var(--rose-soft); color: var(--rose); }
+.hm-p { background: var(--gold-soft); color: var(--gold); }
+
+/* CHAPTER RAIL */
+.chap-rail { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; margin-bottom: 16px; }
+.chap-btn {
+  padding: 10px; border-radius: 11px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line);
+  cursor: pointer; font-family: var(--sans); transition: all .18s;
+}
+.chap-btn:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.chap-btn.active { background: var(--surface-2); border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan-soft), var(--shadow-sm); }
+.chap-btn .cb-id { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--cyan); }
+.chap-btn .cb-name { font-size: 12.6px; font-weight: 600; color: var(--ink); margin-top: 2px; line-height: 1.3; }
+.chap-btn .cb-sym { font-family: var(--mono); font-size: 10.5px; color: var(--faint); margin-top: 2px; }
+
+.stage-footer-nav {
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted);
+}
+
+.sub-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.sub-pill {
+  padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--line); background: var(--bg-elev); color: var(--muted);
+  cursor: pointer; font-family: var(--sans); transition: all .15s;
+}
+.sub-pill:hover { color: var(--ink); border-color: var(--line-strong); }
+.sub-pill.active { background: var(--cyan-soft); color: var(--cyan); border-color: var(--cyan); }
+
+/* GALLERY & BIBTEX */
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gal-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; cursor: zoom-in; transition: transform .18s, border-color .18s; }
+.gal-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+.gal-card .gal-img { background: var(--fig-plate); padding: 8px; height: 155px; display: flex; align-items: center; justify-content: center; }
+.gal-card img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.gal-card .gal-meta { padding: 9px 12px; font-size: 12.4px; color: var(--ink-2); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.gal-card .gal-meta span { font-family: var(--mono); font-size: 11px; color: var(--cyan); white-space: nowrap; }
+
+.bib-box { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 20px; align-items: stretch; }
+pre.bib { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-family: var(--mono); font-size: 12.8px; color: var(--ink-2); overflow-x: auto; line-height: 1.65; }
+.res-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.res-card h4 { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+.res-card p { font-size: 13px; color: var(--muted); }
+
+footer { max-width: 1180px; margin: 0 auto; padding: 26px 24px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; color: var(--faint); }
+
+/* LIGHTBOX */
+.lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(5, 8, 16, 0.88); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+.lightbox.open { display: flex; }
+.lb-card { max-width: 92vw; max-height: 92vh; background: #FFFFFF; border-radius: 14px; padding: 14px; position: relative; cursor: default; box-shadow: 0 30px 90px rgba(0,0,0,0.65); }
+.lb-card img { max-width: 86vw; max-height: 78vh; object-fit: contain; margin: 0 auto; }
+.lb-cap { margin-top: 10px; font-size: 13px; color: #334155; text-align: center; max-width: 820px; margin-inline: auto; }
+.lb-x { position: absolute; top: -13px; right: -13px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: #0F172A; color: #FFFFFF; font-size: 18px; cursor: pointer; }
+
+@media (max-width: 1020px) {
+  .hero-grid, .split-2, .chart-split, .bib-box { grid-template-columns: 1fr; }
+  .chap-rail { grid-template-columns: repeat(4, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+  .nav { padding: 9px 14px; gap: 8px; flex-wrap: wrap; }
+  .nav-brand span { font-size: 14.5px; }
+  .nav-links, #navExplorer { display: none; }
+  .theses-tabs, .chap-rail, .grid-3 { grid-template-columns: 1fr; }
+  .insp-lev { grid-template-columns: repeat(2, 1fr); }
+  .thesis-readout { flex-direction: column; align-items: flex-start; }
+  .mbar-row { grid-template-columns: 1fr; gap: 3px; }
+  .mbar-val { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav-wrap">
+  <div class="nav">
+    <a class="nav-brand" href="#top">
+      <img src="assets/logo.png" alt="Locus emblem"/>
+      <span>From Semantics to Geometry</span>
+    </a>
+    <nav class="nav-links" id="navLinks"></nav>
+    <div class="nav-right">
+      <a class="pill-btn" href="index.html#papers" id="navExplorer">Papers (1,167)</a>
+      <div class="mini-switch" id="langSwitch" aria-label="Language">
+        <button class="active" data-lang="en">EN</button>
+        <button data-lang="zh">中文</button>
+      </div>
+      <div class="mini-switch" id="themeSwitch" aria-label="Theme">
+        <button class="active" data-th="light">Light</button>
+        <button data-th="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <!-- 1. HERO -->
+  <section class="hero" id="heroSection"></section>
+
+  <!-- 2. TAXONOMY & FORMULATION WORKBENCH -->
+  <section class="band" id="framework">
+    <div class="band-head">
+      <div>
+        <div class="band-eyebrow" id="fwEyebrow"></div>
+        <h2 id="fwTitle"></h2>
+      </div>
+      <div class="seg-bar" id="fwSeg"></div>
+    </div>
+    <div id="fwStage"></div>
+  </section>
+
+  <!-- 3. SECTION-BY-SECTION EXPLORER -->
+  <section class="band" id="chapters">
+    <div class="band-head">
+      <div>
+        <div class="band-eyebrow" id="chEyebrow"></div>
+        <h2 id="chTitle"></h2>
+      </div>
+      <span class="band-note" id="chNote"></span>
+    </div>
+    <div class="chap-rail" id="chapRail"></div>
+    <div class="stage-card" id="chapStage"></div>
+  </section>
+
+  <!-- 4. TRENDS, OPEN PROBLEMS & FIGURES -->
+  <section class="band" id="findings">
+    <div class="band-head">
+      <div>
+        <div class="band-eyebrow" id="fiEyebrow"></div>
+        <h2 id="fiTitle"></h2>
+      </div>
+      <div class="seg-bar" id="findSeg"></div>
+    </div>
+    <div class="stage-card" id="findStage"></div>
+  </section>
+
+  <!-- 5. CITATION -->
+  <section class="band" id="cite">
+    <div class="band-head">
+      <div>
+        <div class="band-eyebrow" id="ciEyebrow"></div>
+        <h2 id="ciTitle"></h2>
+      </div>
+    </div>
+    <div class="bib-box">
+      <pre class="bib" id="bibText">@article{dai2026grounded,
+  title   = {From Semantics to Geometry: A Technical Survey of Multimodal Grounded Perception},
+  author  = {Dai, Ming},
+  journal = {Technical Report},
+  year    = {2026},
+  url     = {https://github.com/Dmmm1997/awesome-multimodal-perception}
+}</pre>
+      <div class="res-card" id="resCard"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="siteFooter"></footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lb-card" id="lbCard">
+    <button class="lb-x" id="lbClose" aria-label="Close">×</button>
+    <img id="lbImg" src="" alt=""/>
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   STATE — Default: Light + English
+   ========================================================================== */
+let lang = 'en';
+let theme = 'light';
+let thesisIdx = 0;
+let fwView = 'tax';
+let fwTaxIdx = 1; // default highlight §4 Link
+let fwCoordAxis = 'CUT';
+let fwCoordIdx = 0;
+let currentChap = 's4';
+let subTab = { s1: 0, s2: 0, s3: 0, s4: 0, s5: 0, s6: 0, s7: 0 };
+let s5FailMode = 'evid';
+let findMode = 'trends';
+let activeTrendIdx = 0;
+let activeOpenIdx = 0;
+
+const CHAP_ORDER = ['s1', 's2', 's3', 's4', 's5', 's6', 's7'];
+
+/* ==========================================================================
+   BILINGUAL CHROME, TAXONOMY & SYNTHESIS DATA (EN / 中文)
+   ========================================================================== */
+const UI = {
+  en: {
+    pageTitle: 'From Semantics to Geometry — A Technical Survey of Multimodal Grounded Perception',
+    nav: [['#framework','Taxonomy'],['#chapters','Sections'],['#findings','Trends & Open 5'],['#cite','Citation']],
+    explorerBtn: 'Papers (1,167)',
+    heroMeta: 'Technical Survey · 1,167 Verified Works · 2014 – 2026',
+    heroSub: 'A Technical Survey of Multimodal Grounded Perception',
+    heroAuthorNote: '· 4 orthogonal stages (Look · Link · Learn · Loop) · 6 Link interfaces',
+    heroAbstract: 'Grounded perception asks a model to answer a language or multimodal query with checkable geometry—a point, box, pixel mask, spatio-temporal tube, or 3D region. Multimodal LLMs have unified referring segmentation, visual grounding, video object grounding, 3D, audio-visual, and GUI grounding into one problem: <strong>where semantic reasoning ends and geometric estimation begins</strong>. We decompose every system into four orthogonal design choices: <strong>Look (§3)</strong>, <strong>Link (§4)</strong>, <strong>Learn (§5)</strong>, and <strong>Loop (§6)</strong>.',
+    btnPdf: 'Paper (PDF)', btnGithub: 'GitHub', btnExplorer: 'Paper Explorer (1,167)', btnBib: 'BibTeX',
+    viewFig1: 'View Fig. 1 ↗',
+    fig1Cap: 'Figure 1 — Every grounding task maps a query to checkable geometry through four design stages: Look, Link, Learn, and Loop.',
+    coverCap: 'Cover — One query, one catch: Locus the chameleon illustrates Look (native lens), Link (tongue pins geometry), Learn (verifiable target), and Loop (memory & look-again eye).',
+    theses: [
+      { n: 'POSITION 01', t: 'Relocating "which" vs. "where"', d: 'Progress has come from moving the cut between deciding which entity is meant and estimating where it is back inside the model. Text coordinates, discrete mask tokens, and backbone readout are turning external decoders from necessities into optional refiners.', s: 'A1: 239 · C1: 0→33 · B1 plateauing' },
+      { n: 'POSITION 02', t: 'Verifiability cuts both ways', d: 'Because boxes, clicks, and masks can be checked against the scene, grounding got cheap data engines and rule-based RLVR earlier than almost anywhere else. Yet overlap scores cannot distinguish grounded perception from a right mask reached for the wrong reasons.', s: 'RLVR share: 0% → 31% (2024–26)' },
+      { n: 'POSITION 03', t: 'Failures are perception-bound', d: 'Many errors blamed on weak LLM reasoning are actually failures to see—small objects lost to downsampling, tiny GUI icons, or video keyframes never sampled. Deciding when and where to look often beats scaling the language model.', s: 'Look & Loop set the upper bound' }
+    ],
+    fwEyebrow: 'PROBLEM FORMULATION & TAXONOMY · §2',
+    fwTitle: 'Four Orthogonal Questions Every Grounding System Answers',
+    fwSegs: [
+      ['tax', '01', '4-Stage Taxonomy'],
+      ['eq', '02', 'Pipeline & Checklist'],
+      ['coord', '03', '3 Design Axes'],
+      ['gap', '04', 'Overlap vs. Evidence']
+    ],
+    taxCols: [
+      { ch: 's3', sec: '§3 · Stage 1', factor: 'Look(Xₜ, P)', title: 'Look: Geometry-Preserving Encoding', shortTitle: 'Look · Encode', q: 'How pixels, frames, 3D & prompts become tokens without geometric loss', color: 'var(--blue)', soft: 'var(--blue-soft)', items: [['3.1','Native Res vs. Tiling'],['3.2','Semantic + Spatial'],['3.3','Video / 3D / Audio'],['3.4','Visual Prompts & Limits']] },
+      { ch: 's4', sec: '§4 · Stage 2', factor: 'Link(hₜ)', title: 'Link: Semantic-to-Geometric Interfaces', shortTitle: 'Link · Output', q: 'How a single answer turns hidden meaning into geometry (A / B / C / D)', color: 'var(--cyan)', soft: 'var(--cyan-soft)', items: [['4.1','A · Emit (A1 / A2)'],['4.2','B · Project (B1 / B2)'],['4.3','C · Read (C1)'],['4.4','D · Delegate (Single-Step)'],['4.5','Decision Guide & Stats']] },
+      { ch: 's5', sec: '§5 · Stage 3', factor: 'Learn(θ)', title: 'Learn: Supervision & Optimization', shortTitle: 'Learn · Signal', q: 'Which supervision teaches the link, and why Link gates RLVR', color: 'var(--gold)', soft: 'var(--gold-soft)', items: [['5.1','Data Engines & Negs'],['5.2','SFT & VQA Tradeoff'],['5.3','RLVR & 3 Failures'],['5.4','Train-Free & TTS'],['5.5','Signal ↔ Link Fit']] },
+      { ch: 's6', sec: '§6 · Stage 4', factor: 'Loop(Mₜ, aₜ)', title: 'Loop: Remember · Look Again · Verify', shortTitle: 'Loop · Control', q: 'Beyond single-pass: temporal memory, active zoom/seek, and verification loops', color: 'var(--rose)', soft: 'var(--rose-soft)', items: [['6.1','Remember (Memory)'],['6.2','Look Again (Zoom/Seek)'],['6.3','Verify & Fix (Agents)'],['6.4','Loop Limitations']] },
+      { ch: 's7', sec: '§7 · Practice', factor: 'Arenas & Eval', title: 'Arenas, Metrics & Open Problems', shortTitle: 'Arenas & Eval', q: 'Which stage binds first per domain, metric pathologies, and 5 open problems', color: 'var(--violet)', soft: 'var(--violet-soft)', items: [['7.1','5 Deployment Arenas'],['7.2','Metric Pathologies'],['7.3','5 Open Problems']] }
+    ],
+    taxRootTitle: 'Multimodal Grounded Perception · Unified Pipeline Eq. (1)',
+    taxJumpBtn: 'Open Chapter Breakdown ↓',
+    taxHint: 'Click any stage to inspect below, or click any numbered subsection to jump straight into §3–§7.',
+    taxFootText: 'Look, Link, Learn, and Loop vary independently across systems.',
+    taxFigBtn: 'Full Organization Fig. 3 ↗',
+    taxFigCap: 'Figure 3 — Organization of this survey across formulation (§2), Look/Link/Learn/Loop (§3–§6), and arenas, evaluation, and open problems (§7).',
+    eq1Title: 'Eq. (1a) Single-Pass Grounding Pipeline',
+    eq1Desc: '<code>Look</code> encodes inputs without losing small structures; the <code>LLM</code> resolves <em>which</em> entity is meant; <code>Link</code> converts the hidden state into checkable geometry <code>G<sub>t</sub></code> (point, box, mask, tube, 3D region, or ∅).',
+    eq2Title: 'Eq. (1b) Loop State Recurrence & Active Control',
+    eq2Desc: '<code>Loop</code> breaks the one-pass assumption along two axes: carrying object identity across time (<code>M<sub>t</sub> → M<sub>t+1</sub></code>) and deciding to look again (zoom / seek / viewpoint) or verify and refine before stopping.',
+    eq3Title: '6-Field Reporting Checklist (§2.3 & §7.2)',
+    eq3Line: 'Query Tier (Q1–Q4) · Look Budget · Link (+ Ext. Decoder) · Learn Signal · Loop Budget · Eval Protocol',
+    eq3Desc: 'Two systems differing in more than one field—e.g. undisclosed resolution, SAM post-processing, or multiple zoom turns—cannot be ranked by a single IoU number.',
+    wfCap: 'Figure 4 — One forward pass annotated with Look, Link, Learn, and Loop.',
+    zoomLabel: 'Zoom ↗',
+    coordTabs: [['CUT','Link Cut Depth (Which vs. Where)'],['Q','Query Complexity (Q1–Q4)'],['ARENA','Arena Binding Bottlenecks']],
+    coordHint: 'Click any node in the diagram to inspect its exact definition and tradeoffs',
+    coords: {
+      CUT: [
+        { c: 'D1', n: 'Delegate (Outside)', en: 'Symbolic API', d: 'Cut sits completely outside the model: LLM stays 100% on the "which" side via concept phrases (SAM 3) or numbered marks (SoM). Zero forgetting; multi-turn refinement belongs to Loop.' },
+        { c: 'B1/B2', n: 'Project (Decoder)', en: 'Latent bridge', d: 'Cut sits at a latent vector ([SEG] bridge or DETR queries) feeding SAM / Mask2Former. Sharpest masks, but degrades VQA if backbone is tuned heavily and resists direct RLVR.' },
+        { c: 'A1/A2', n: 'Emit (Vocabulary)', en: 'Direct tokens', d: 'Cut moves into the vocabulary: LLM writes text coordinates (A1) or discrete mask codebook tokens (A2). Native RLVR compatibility; A1 is bounded by grid, A2 blurs thin edges.' },
+        { c: 'C1', n: 'Read (Backbone)', en: 'Decoder-free', d: 'Cut goes deepest inside the backbone: read masks/clicks directly from LLM attention heads (F-LMM, EAGLE) or visual-token dot products (GUI-Actor, UFO, Youtu-VL). Preserves VQA & single-pass speed.' }
+      ],
+      Q: [
+        { c: 'Q1', n: 'Explicit referring', en: 'Single target', d: 'Names one visible target by attributes or relations (RefCOCO, ScanRefer). Largely saturated; remaining error is partly annotation noise.' },
+        { c: 'Q2', n: 'Generalized referring', en: '0 / 1 / many', d: 'Allows multiple targets or absent targets (∅) (GRES, Multi3DRefer). Exposes hallucinated masks and tests calibrated rejection.' },
+        { c: 'Q3', n: 'Implicit reasoning', en: 'World knowledge', d: 'Requires inference or affordance reasoning ("what keeps the soup warm?") (ReasonSeg, TreeBench). Primary battleground for RLVR.' },
+        { c: 'Q4', n: 'Interactive & omni', en: 'Multi-turn / audio', d: 'Spans dialogue turns, audio-visual cues, visual exemplars, or GUI execution trajectories (MeViS, Ref-AVS, OSWorld-G).' }
+      ],
+      ARENA: [
+        { c: 'Video', n: 'Natural Video', en: 'Loop binds', d: 'Per-frame masks are handled by SAM 2/3 propagators; failures come from wrong keyframes, motion-only queries, and identity drift after occlusion.' },
+        { c: '3D/AV', n: '3D & Audio-Visual', en: 'Look (Rep)', d: 'Sparse 3D point clouds lack open vocabulary while rendered views suffer view-selection errors; AV models take visual shortcuts ignoring sound.' },
+        { c: 'GUI', n: 'GUI & Screens', en: 'Look (Res)', d: 'Tiny 12px icons vanish under downsampling; native high resolution and active zoom deliver larger gains than bigger LLMs.' },
+        { c: 'RS/Med', n: 'Remote & Medical', en: 'Learn binds', d: 'Domain shift and scarce expert labels dominate; confident masks on nonexistent lesions make calibrated abstention mandatory.' },
+        { c: 'Embodied', n: 'Embodied Agents', en: 'Loop (Latency)', d: 'Moving egocentric cameras forbid future look-ahead and require bounded streaming memory within real-time control budgets.' }
+      ]
+    },
+    gapSvg: {
+      leftHead: 'Outcome-Only Grounding (IoU Blind Spot)', rightHead: 'Evidence-Faithful Grounding (Target)',
+      l1: 'Coarse Input', l1s: '336² / missed frame', l2: 'Guess / Prior', l3: 'Ignored crops · wrong rationale · lucky overlap', l4: 'Full IoU Score (unfaithful!)',
+      r1: 'Native Look', r2: 'Checkable Link', r3: 'Process + Verify', r4: 'Grounded mask + calibrated ∅ refusal'
+    },
+    gapLead: 'Verifiability gave grounding cheap data engines and early RLVR, but outcome-only overlap hides unfaithful reasoning. Each stage closes one layer of the gap:',
+    gapCols: ['Stage','Primary Leverage','How It Closes the Fidelity Gap'],
+    gapRows: [
+      ['§3 Look','Input Geometry','Prevents silent geometric loss via native resolution & dual paths'],
+      ['§4 Link','Which/Where Cut','Moves geometry inward (Emit/Read) so outputs stay auditable & RL-ready'],
+      ['§5 Learn','Process Rewards','Replaces pure IoU with evidence checks, counterfactuals & hard negatives'],
+      ['§6 Loop','Active Verify','Fetches missed crops/frames on demand and audits tracker drift before answering']
+    ],
+    chEyebrow: 'SECTION-BY-SECTION BREAKDOWN · §1 – §7',
+    chTitle: 'Inspect Every Chapter & Design Tradeoff',
+    chNote: 'Switch chapters along the rail (or use ← / → keys), then explore each numbered subsection. Clean boundaries reflect our refined Link vs. Loop taxonomy.',
+    chRail: [
+      { id:'s1', num:'§1', name:'Introduction', sym:'3 Periods · Surveys' },
+      { id:'s2', num:'§2', name:'Framework', sym:'Eq.1 · Checklist · Trends' },
+      { id:'s3', num:'§3', name:'Look', sym:'Res · Dual · Modalities' },
+      { id:'s4', num:'§4', name:'Link', sym:'Emit·Proj·Read·Del' },
+      { id:'s5', num:'§5', name:'Learn', sym:'Data · SFT · RLVR' },
+      { id:'s6', num:'§6', name:'Loop', sym:'Remember · Look · Fix' },
+      { id:'s7', num:'§7', name:'Arenas & Eval', sym:'5 Domains · Open 5' }
+    ],
+    prevBtn: '← Prev Chapter', nextBtn: 'Next Chapter →',
+    fiEyebrow: 'SYNTHESIS, TRENDS & ARTIFACTS',
+    fiTitle: 'Empirical Literature Shifts, 5 Open Problems & All Figures',
+    fiSegs: [['trends','TRENDS','Corpus Shifts (1,167)'],['open','OPEN 5','5 Open Problems'],['gallery','13 FIGURES','All Survey Plates']],
+    trendChartTitle: 'Verified Corpus Shifts (644 LLM-Era Works, 2023–2026)',
+    trendChartHint: 'Click any bar to inspect the exact 2023→2026 trajectory and architectural driver.',
+    trends: [
+      { id:'T1', cat:'Paradigm', title:'LLM/MLLM Share of Annual Output', val:'16% → 76%', pct:76, col:'var(--cyan)', soft:'var(--cyan-soft)', body:'From 2023 to 2026, LLM/MLLM-driven systems rose from 16% (22 works) to 40% (71), 60% (223), and 76% (328) of annual grounding publications, turning separate referring/3D/GUI communities into one shared recipe.', note:'Total verified corpus: 1,167 works (644 LLM-era 2023–2026).' },
+      { id:'T2', cat:'Link · A1', title:'A1 Emit (Text Coordinates / Points)', val:'239 works (6→141)', pct:96, col:'var(--blue)', soft:'var(--blue-soft)', body:'Text coordinate and point emission is the fastest-growing interface (6 → 14 → 78 → 141). Its surge is driven as much by training as by architecture: sampled text coordinates unlock zero-overhead RLVR without backpropagating through a mask decoder.', note:'Default choice for GUI agents and RLVR reasoning grounders (with optional frozen SAM).' },
+      { id:'T3', cat:'Link · D1', title:'D1 Delegate (Symbolic Tool Calls)', val:'150 works (6→76)', pct:68, col:'var(--gold)', soft:'var(--gold-soft)', body:'Delegating "where" to specialist segmenters/detectors via phrases or marks grew steadily (6 → 20 → 48 → 76). Strong open-vocabulary tools (e.g. SAM 3) keep delegation unbeatable on open-world and compositional queries.', note:'Clean boundary: single-step delegation is Link (D1); multi-turn retry/verify belongs to Loop (§6.3).' },
+      { id:'T4', cat:'Link · B1', title:'B1 Project ([SEG] Bridge Plateau)', val:'142 works (58→50)', pct:60, col:'var(--emerald)', soft:'var(--emerald-soft)', body:'The defining design of the 2023–2024 coupling era (LISA-style [SEG] + SAM) peaked in 2025 (58 works) and began plateauing/declining in 2026 (50), pressured by VQA degradation and awkward RLVR compatibility.', note:'Keeping [SEG] under RL requires specialized tricks such as VideoSEG-O3 SEG-aware logit calibration.' },
+      { id:'T5', cat:'Link · C1', title:'C1 Read (Decoder-Free Readout Surge)', val:'48 works (0→33)', pct:48, col:'var(--violet)', soft:'var(--violet-soft)', body:'Nearly absent before 2024 (0 → 3 → 12 → 33), reading masks/points directly from LLM attention maps or visual-token similarity surged because it preserves general VQA by construction and runs in one fast pass.', note:'Exemplars: F-LMM, GUI-Actor, UFO, MolmoPoint, EAGLE, and unified native-logit VLMs like Youtu-VL.' },
+      { id:'T6', cat:'Learn · RL', title:'RLVR Share of Training Signals', val:'0% → 31%', pct:62, col:'var(--rose)', soft:'var(--rose-soft)', body:'Within two years, verifiable geometric RL grew from 0% (2023–2024) to 26% (2025) and 31% (2026), while SFT dropped from 86% to 42% and training-free steering held a steady 24%–27%.', note:'Driven by geometric verifiability—which also motivates process & evidence rewards.' }
+    ],
+    openChartTitle: 'Five Concrete Open Problems (§7.3 Research Agenda)',
+    openChartHint: 'Click any roadmap node to inspect the open bottleneck and falsifiable progress criterion.',
+    open5: [
+      { id:'01', track:'Architecture', col:'var(--blue)', soft:'var(--blue-soft)', short:'Unified Token Space', metric:'VQA = 0 drop + SAM masks', title:'Can one token space carry both understanding and dense geometry?', body:'Emitting mask codes (A2) and reading backbone features (C1) aim for one unified model, yet current systems still dodge the tradeoff by splitting off decoders or accepting coarse masks. It remains unproven whether the tradeoff is a data/scale artefact or a capacity limit.', crit:'Demonstrate specialist-level pixel masks and unchanged general VQA on a single unified backbone under one controlled benchmark suite.' },
+      { id:'02', track:'Supervision', col:'var(--gold)', soft:'var(--gold-soft)', short:'Evidence-Certifying RL', metric:'Faithfulness > IoU', title:'How can rewards certify visual evidence, not only final overlap?', body:'Outcome-only IoU rewards pay full credit when a model guesses from priors or ignores its own zoomed crop. Process rewards are emerging, but every proxy can be gamed and few studies verify true causal faithfulness.', crit:'Show that process/counterfactual rewards raise causal evidence faithfulness (answer changes when cited pixels are masked), not merely final IoU.' },
+      { id:'03', track:'Memory', col:'var(--rose)', soft:'var(--rose-soft)', short:'Query-Anticipating Memory', metric:'Unbounded real-time streams', title:'What should a streaming memory forget before the query arrives?', body:'In robotics and long egocentric video, the query arrives minutes after the evidence. Bounded FIFO buffers evict by recency or visual saliency, neither of which predicts what language will later ask about.', crit:'Maintain identity and open-vocabulary recall across long unbounded egocentric streams within fixed memory and control-rate latency.' },
+      { id:'04', track:'Calibration', col:'var(--violet)', soft:'var(--violet-soft)', short:'Abstain or Clarify', metric:'Calibrated ∅ & ask-back', title:'How can a grounder be calibrated to abstain or ask for clarification?', body:'Overlap rewards always incentivize drawing a mask over refusing, and text safety alignment does not transfer to boxes or clicks—producing dangerous false positives in medicine and GUI execution.', crit:'Achieve calibrated empty-target rejection across query tiers/domains and choose clarifying questions over guesses on ambiguous prompts.' },
+      { id:'05', track:'Efficiency', col:'var(--cyan)', soft:'var(--cyan-soft)', short:'Accuracy-per-Look Policy', metric:'Acc–Cost Pareto Curves', title:'When is a second look actually worth its compute cost?', body:'Leaderboards mix single-pass models with multi-turn zoom/tool agents as if equally costly, while over-long reasoning chains can even hurt accuracy.', crit:'Learn cross-stage stopping policies predicting marginal accuracy per extra look, evaluated on fixed-budget accuracy–cost curves.' }
+    ],
+    gallery: [
+      ['assets/fig/hero.jpg','Cover · One Query, One Catch','Cover'],
+      ['assets/fig/concept.jpg','Fig. 1 · The Field in One Picture','§1'],
+      ['assets/fig/atlas.jpg','Fig. 2 · Representative Works Atlas','§1'],
+      ['assets/fig/organization.jpg','Fig. 3 · Survey Organization','§1'],
+      ['assets/fig/workflow.jpg','Fig. 4 · Four Stages Forward Pass','§2'],
+      ['assets/fig/checklist.jpg','Fig. 5 · Six-Field Reporting Checklist','§2'],
+      ['assets/fig/trends.jpg','Fig. 6 · Literature Trends (2019–26)','§2'],
+      ['assets/fig/look.jpg','Fig. 7 · Look: Geometry-Preserving Encoding','§3'],
+      ['assets/fig/link.jpg','Fig. 8 · Link: Six Output Interfaces','§4'],
+      ['assets/fig/learn.jpg','Fig. 9 · Learn: RLVR & Test-Time Steering','§5'],
+      ['assets/fig/loop.jpg','Fig. 10 · Loop: Memory & Active Control','§6'],
+      ['assets/fig/benchmarks.jpg','Fig. 11 · Benchmark Map','§7'],
+      ['assets/fig/grounding_checks.jpg','Fig. 12 · Verification Checks & Failures','§7']
+    ],
+    ciEyebrow: 'CITATION & COMPANION RESOURCES', ciTitle: 'Citation & Project Artifacts',
+    resTitle: '1,167-Paper Explorer & Full Survey PDF',
+    resDesc: 'Browse the filterable 1,167-paper database by Link family (A–D), setting (Image, Video, 3D, Audio, GUI, Remote, Medical, Embodied), and era, or download the compiled LaTeX monograph PDF.',
+    copyBib: 'Copy BibTeX', copiedBib: 'Copied ✓', copyFail: 'Copy manually',
+    enHomeBtn: 'Paper Explorer (1,167)', dlPdfBtn: 'Download PDF',
+    footerLeft: 'From Semantics to Geometry · Ming Dai · 2026',
+    footerRight: 'Four orthogonal stages (Look, Link, Learn, Loop) · Compare systems under a stated Look & Loop budget.'
+  },
+
+  zh: {
+    pageTitle: 'From Semantics to Geometry — 多模态接地感知技术综述交互主页',
+    nav: [['#framework','四阶段框架'],['#chapters','章节逐节拆解'],['#findings','趋势与开放问题'],['#cite','引用与资源']],
+    explorerBtn: '论文检索库 (1,167)',
+    heroMeta: '技术综述 · 核验收录 1,167 篇文献 · 2014 – 2026',
+    heroSub: '从语义到几何：多模态接地感知技术综述（Multimodal Grounded Perception）',
+    heroAuthorNote: '· 四阶段正交分类（Look · Link · Learn · Loop）· 6 类输出接口',
+    heroAbstract: '多模态接地感知（Grounded Perception）要求模型用<strong>可核验的几何结果</strong>（点、框、像素掩码、视频时空管或 3D 区域）回答语言或视觉提问。MLLM 打破了指代分割、视觉定位、视频目标分割、3D、音视频与 GUI 定位的社区壁垒，将它们统一成同一个核心问题：<strong>语义推理（“哪一个”）在哪里结束，几何定位（“在哪里”）从哪里开始</strong>。本综述按机制将任何系统拆解为四个近乎正交的设计选择：<strong>Look 看清（§3）</strong>、<strong>Link 画准（§4）</strong>、<strong>Learn 教好（§5）</strong>与 <strong>Loop 记/看/改（§6）</strong>。',
+    btnPdf: '下载论文 PDF', btnGithub: 'GitHub 仓库', btnExplorer: '论文检索库 (1,167)', btnBib: '复制 BibTeX',
+    viewFig1: '查看概念图 Fig. 1 ↗',
+    fig1Cap: 'Figure 1 — 全领域一图概览：所有接地感知任务都把多模态查询映射为可校验几何输出，核心由 Look / Link / Learn / Loop 四个设计阶段决定。',
+    coverCap: '封面图 — 一次提问，一次精准捕获：变色龙 Locus 分别象征 Look（高清单眼镜）、Link（精准点位舌头）、Learn（可验证靶盘）与 Loop（旋转追踪与复查之眼）。',
+    theses: [
+      { n: '核心观点 01', t: '“哪一个”与“在哪里”的边界内移', d: '领域演进的本质，是把语义识别（which）与几何定位（where）的切分点不断向模型内部移动。直接写坐标、离散 mask 码本与主干直接读出，正让外挂解码器从“必需品”退居为“可选精修器”。', s: 'A1: 239篇 · C1 暴涨 · B1 见顶' },
+      { n: '核心观点 02', t: '可验证性是外挂，也是盲区', d: '框和掩码能直接拿尺子量（IoU / 点在框内），这让定位领域最早跑通了廉价数据引擎与规则奖励 RLVR；但只看结果重合度，根本分不清模型是“真看懂了”还是“靠猜蒙对了”。', s: 'RLVR 占比两年从 0% → 31%' },
+      { n: '核心观点 03', t: '很多“推理失败”其实是没看清', d: '常被甩锅给 LLM 不够聪明的错误，往往是第一步就瞎了：缩图丢掉小目标、4K 屏图标糊成马赛克、关键视频帧压根没抽到。把算力花在 Look 和 Loop 上，常比盲目放大语言模型更划算。', s: 'Look 与 Loop 决定性能上限' }
+    ],
+    fwEyebrow: '问题定义与统一分类框架 · §2',
+    fwTitle: '任何接地感知系统都必须回答的四个问题',
+    fwSegs: [
+      ['tax', '01', '四阶段交互分类树'],
+      ['eq', '02', '流水线与 6 项清单'],
+      ['coord', '03', '三套核心坐标系'],
+      ['gap', '04', '重合度 vs 真实证据']
+    ],
+    taxCols: [
+      { ch: 's3', sec: '§3 · 阶段 1', factor: 'Look(Xₜ, P)', title: 'Look：保几何的感知编码', shortTitle: 'Look · 怎么看清', q: '像素、视频帧、3D 点云与视觉提示变成 token 时，如何不丢小目标与边界', color: 'var(--blue)', soft: 'var(--blue-soft)', items: [['3.1','原生高清 vs 切块'],['3.2','语义+空间双编码'],['3.3','视频 / 3D / 音频'],['3.4','视觉提示与天花板']] },
+      { ch: 's4', sec: '§4 · 阶段 2', factor: 'Link(hₜ)', title: 'Link：语义转几何的输出接口', shortTitle: 'Link · 怎么画准', q: '单次出答案时，隐藏语义如何落到像素（A 吐词 / B 投影 / C 直读 / D 单步外包）', color: 'var(--cyan)', soft: 'var(--cyan-soft)', items: [['4.1','A · 直接写 (A1/A2)'],['4.2','B · 外接解码 (B1/B2)'],['4.3','C · 主干直读 (C1)'],['4.4','D · 单步调工具 (D1)'],['4.5','选型指南与统计']] },
+      { ch: 's5', sec: '§5 · 阶段 3', factor: 'Learn(θ)', title: 'Learn：监督信号与优化范式', shortTitle: 'Learn · 怎么教好', q: '用什么信号教这个映射，以及为什么选哪种 Link 直接决定了能不能上 RL', color: 'var(--gold)', soft: 'var(--gold-soft)', items: [['5.1','数据引擎与难负例'],['5.2','SFT 与聊天跷跷板'],['5.3','RLVR 与三大翻车'],['5.4','免训练推理期技巧'],['5.5','训练信号↔接口匹配']] },
+      { ch: 's6', sec: '§6 · 阶段 4', factor: 'Loop(Mₜ, aₜ)', title: 'Loop：记 · 再看 · 自查纠偏', shortTitle: 'Loop · 记/看/改', q: '打破一锤子买卖：跨帧记忆延续、主动放大寻帧、以及多轮 Agent 检查重画', color: 'var(--rose)', soft: 'var(--rose-soft)', items: [['6.1','记：跨帧记忆与身份'],['6.2','看：缩放/寻帧/换视角'],['6.3','改：多轮查错与拒答'],['6.4','Loop 三大硬伤']] },
+      { ch: 's7', sec: '§7 · 落地评测', factor: 'Arenas & Eval', title: '场景瓶颈、评测批判与开放问题', shortTitle: '场景与评测', q: '五大真实场景分别卡在哪一关、打榜指标水分揭秘，以及 5 个硬骨头', color: 'var(--violet)', soft: 'var(--violet-soft)', items: [['7.1','五大场景卡点诊断'],['7.2','基准与指标暗坑'],['7.3','五个具体开放问题']] }
+    ],
+    taxRootTitle: '多模态接地感知 · 统一前向与循环公式 Eq. (1)',
+    taxJumpBtn: '进入该章详细拆解 ↓',
+    taxHint: '点击上方任意分支在下方预览；点击编号小节可直接跳转至对应章节的详细拆解。',
+    taxFootText: 'Look / Link / Learn / Loop 四个阶段近乎正交，可独立组合。',
+    taxFigBtn: '查看全景结构图 Fig. 3 ↗',
+    taxFigCap: 'Figure 3 — 全篇综述结构树：问题定义（§2）、四阶段技术拆解（§3–§6）与落地/评测/开放问题（§7）。',
+    eq1Title: 'Eq. (1a) 单步接地感知前向链路',
+    eq1Desc: '<code>Look</code> 在编码时留住小物体与边界；<code>LLM</code> 决定指代的是<em>哪一个</em>；<code>Link</code> 把隐状态翻译成可核验几何 <code>G<sub>t</sub></code>（点、框、mask、时空管、3D 区域或拒答 ∅）。',
+    eq2Title: 'Eq. (1b) Loop 状态循环与闭环控制',
+    eq2Desc: '<code>Loop</code> 打破“单图一次前向”限制，管两类闭环：① 时间循环更新物体记忆 <code>M<sub>t</sub> → M<sub>t+1</sub></code>；② 主动决定再看一眼（缩放/寻帧/换视角）或查错重画。',
+    eq3Title: '6 项可比性报告清单（§2.3 & §7.2）',
+    eq3Line: '查询难度 (Q1–Q4) · Look 预算 · Link 类型(+外挂解码器) · Learn 信号 · Loop 轮数 · 评测协议',
+    eq3Desc: '只要两个方法在超过一项上不同（如偷偷提分辨率、外挂 SAM 精修、来回放大 10 轮），就不能单靠一个 IoU 分数排座次。',
+    wfCap: 'Figure 4 — 一条前向与反馈链路上标出 Look / Link / Learn / Loop 的精确位置。',
+    zoomLabel: '放大原图 ↗',
+    coordTabs: [['CUT','Link 切分深度（Which vs Where）'],['Q','查询难度四级（Q1–Q4）'],['ARENA','五大场景“第一卡点”']],
+    coordHint: '点击图中任意节点查看清晰定义与工程权衡',
+    coords: {
+      CUT: [
+        { c: 'D1', n: '单步外包（模型外）', en: 'Symbolic API', d: '切在模型外部的符号接口：LLM 100% 只管“哪一个”，靠概念词调 SAM 3 或在标号图里选编号（SoM）。零遗忘；多轮修图/纠错归 Loop。' },
+        { c: 'B1/B2', n: '外接解码器（隐空间）', en: 'Latent bridge', d: '切在隐向量接口（[SEG] 或 DETR queries 接 SAM/Mask2Former）。抠图边缘最锐利，但重训伤聊天能力，且极难直接接 RLVR。' },
+        { c: 'A1/A2', n: '直接写出来（词表内）', en: 'Direct tokens', d: '切进词表里：LLM 像写字一样吐出坐标（A1）或离散 mask 码本（A2）。天生适配 RLVR；A1 受网格精度限制，A2 压缩会糊细边缘。' },
+        { c: 'C1', n: '主干直读（模型最深处）', en: 'Decoder-free', d: '不接外挂解码器，直接读 LLM 注意力图（F-LMM、EAGLE）或 visual token 点积相似度（GUI-Actor、UFO、Youtu-VL）。保通用 VQA、单步极快。' }
+      ],
+      Q: [
+        { c: 'Q1', n: '直白指代', en: 'Single target', d: '靠颜色、位置等显式属性指代单一目标（RefCOCO、ScanRefer）。基本饱和，剩余误差不少是数据集标错。' },
+        { c: 'Q2', n: '广义指代', en: '0 / 1 / many', d: '允许同时指代多个目标，或者图里根本没有目标（∅）（GRES、Multi3DRefer），专治“硬编一个框”的幻觉。' },
+        { c: 'Q3', n: '隐含推理', en: 'World knowledge', d: '需要常识与多步推理（如“能给汤保温的东西”）（ReasonSeg、TreeBench），是当前 RLVR 的主战场。' },
+        { c: 'Q4', n: '交互与全模态', en: 'Multi-turn / audio', d: '跨多轮对话、结合声音线索、视觉示例图块或 GUI 操作轨迹（MeViS、Ref-AVS、OSWorld-G）。' }
+      ],
+      ARENA: [
+        { c: '视频', n: '自然图像与视频', en: '卡在 Loop', d: '逐帧抠图已基本被 SAM 2/3 解决；现在错在选错关键帧、单帧看不出动作，以及遮挡后跟丢身份。' },
+        { c: '3D/音画', n: '3D 与音视频', en: '卡在 Look（表征）', d: '3D 点云缺开放词识别，拍多视角照片又怕遮挡/左右方位错乱；音视频模型爱偷懒无视声音只抠显眼物体。' },
+        { c: 'GUI', n: 'GUI 与电脑操控', en: '卡在 Look（分辨率）', d: '4K 屏上十几像素的小图标缩图就糊没了；原生高清输入与局部放大比换更大 LLM 涨分猛得多。' },
+        { c: '遥感/医疗', n: '遥感与医疗影像', en: '卡在 Learn', d: '专家标注极稀缺、图像分布偏移大；医疗里“无中生有抠出病灶”比漏检更危险，必须学会校准拒答。' },
+        { c: '具身', n: '具身智能机器人', en: '卡在 Loop（延迟）', d: '第一视角相机持续移动且严禁偷看未来帧，必须在毫秒级控制预算内用有界记忆回溯几分钟前的物体。' }
+      ]
+    },
+    gapSvg: {
+      leftHead: '只看结果的现状（IoU 盲区）', rightHead: '证据忠实的理想闭环（目标）',
+      l1: '模糊/漏帧输入', l1s: '336² 缩图或漏采', l2: '靠常识硬猜', l3: '放大了图却没看 · 理由错但框碰巧重叠', l4: 'IoU 照样拿高分（假理解！）',
+      r1: '原生高清 Look', r2: '可验接口 Link', r3: '过程奖励 + 自查', r4: '有据可查的几何 + 校准拒答 ∅'
+    },
+    gapLead: '几何可验证性带来了便宜的数据引擎和早期 RLVR，但只看结果重合度会放过“瞎蒙对”的模型。四个阶段各堵一层漏洞：',
+    gapCols: ['阶段','核心杠杆','如何堵住“重合度 ≠ 真看懂”的漏洞'],
+    gapRows: [
+      ['§3 Look','保住输入几何','用原生动态分辨率与双路特征，杜绝源头“近视眼”丢失细节'],
+      ['§4 Link','边界向内移动','通过 Emit / Read 让几何暴露在可审计、可直接上 RL 的主干内'],
+      ['§5 Learn','过程与证据奖励','用中间证据核查、反事实遮挡与难负样本替代纯结果 IoU 奖励'],
+      ['§6 Loop','主动再看与复查','没看清就放大/找帧，交卷前先渲染自查并审计追踪器是否漂移']
+    ],
+    chEyebrow: '按章与小节逐点拆解 · 融合前面讨论的清晰边界',
+    chTitle: '深入每一章的逻辑、权衡与选型建议',
+    chNote: '点击上方章节导轨（或按键盘 ← / → 切章），再切换各小节。其中 §4 D1 与 §6 Loop（记/看/改）已按清晰边界彻底切开。',
+    chRail: [
+      { id:'s1', num:'§1', name:'引言与演进', sym:'三时期 · 综述对比' },
+      { id:'s2', num:'§2', name:'统一框架', sym:'公式 · 清单 · 趋势' },
+      { id:'s3', num:'§3', name:'Look 看清', sym:'高清 · 双路 · 跨模态' },
+      { id:'s4', num:'§4', name:'Link 画准', sym:'吐词·投影·直读·外包' },
+      { id:'s5', num:'§5', name:'Learn 教好', sym:'数据 · SFT · RLVR' },
+      { id:'s6', num:'§6', name:'Loop 闭环', sym:'记 · 看 · 改' },
+      { id:'s7', num:'§7', name:'场景与评测', sym:'5 场景 · 5 开放问题' }
+    ],
+    prevBtn: '← 上一章', nextBtn: '下一章 →',
+    fiEyebrow: '全库实证趋势、开放问题与论文图集',
+    fiTitle: '1,167 篇文献量化走势、五大开放问题与全套原图',
+    fiSegs: [['trends','量化走势','全库 1,167 篇趋势'],['open','五大难题','5 个具体开放问题'],['gallery','全套 13 图','论文核心原图集']],
+    trendChartTitle: '核验文献量化走势（2023–2026 共 644 篇 LLM 时代工作）',
+    trendChartHint: '点击左侧任意条形，右侧查看逐年篇数变化与背后真正驱动力。',
+    trends: [
+      { id:'T1', cat:'范式迁移', title:'LLM / MLLM 占年度发文比例', val:'16% → 76%', pct:76, col:'var(--cyan)', soft:'var(--cyan-soft)', body:'2023 至 2026 年，LLM/MLLM 驱动工作占比从 16%（22 篇）飙升至 40%（71）、60%（223）与 76%（328），彻底打通了过去各自为战的图像、视频、3D 与 GUI 定位社区。', note:'全库共核验 1,167 篇文献（其中 2023–2026 LLM 时代方法 644 篇）。' },
+      { id:'T2', cat:'Link · A1', title:'A1 Emit（直接写坐标/点）爆发增长', val:'239 篇 (6→141)', pct:96, col:'var(--blue)', soft:'var(--blue-soft)', body:'直接吐文本坐标与点位是增速最快、体量最大的接口（6 → 14 → 78 → 141）。背后一半动力来自训练而非架构：输出即文字，零成本对接 RLVR 规则奖励，无需反向传播过解码器。', note:'GUI Agent 与 RLVR 推理定位的默认主力（要精细 mask 时顺手喂给冻结 SAM）。' },
+      { id:'T3', cat:'Link · D1', title:'D1 Delegate（单步调工具）稳居第二', val:'150 篇 (6→76)', pct:68, col:'var(--gold)', soft:'var(--gold-soft)', body:'LLM 动嘴、外部专家画图的委派路线稳步走高（6 → 20 → 48 → 76）。只要 SAM 3 这类强工具持续进化，复杂开放世界与组合逻辑查询上 D1 就依然不可替代。', note:'清晰边界：单步工具委派归 Link（D1），多轮补点/自查/重调工具归 Loop（§6.3）。' },
+      { id:'T4', cat:'Link · B1', title:'B1 Project（[SEG] 桥接见顶回落）', val:'142 篇 (58→50)', pct:60, col:'var(--emerald)', soft:'var(--emerald-soft)', body:'2023–2024 耦合期的明星路线（LISA 式 [SEG]+SAM）在 2025 年见顶（58 篇），2026 年已回落至 50 篇——主因是联合微调伤通用聊天能力，且极难顺畅接上 RLVR。', note:'若坚持在 [SEG] 上跑 RL，需专门做类似 VideoSEG-O3 的 SEG-aware logit calibration。' },
+      { id:'T5', cat:'Link · C1', title:'C1 Read（无解码器主干直读成黑马）', val:'48 篇 (0→33)', pct:48, col:'var(--violet)', soft:'var(--violet-soft)', body:'2024 年前几乎为零（0 → 3 → 12 → 33），近两年翻倍暴涨：直接读大模型注意力图或 visual token 点积，天然零遗忘（可冻结 LLM）且单次前向极快。', note:'代表工作：F-LMM、GUI-Actor、UFO、MolmoPoint、EAGLE 及 Youtu-VL 等统一无解码器范式。' },
+      { id:'T6', cat:'Learn · RL', title:'RLVR 在训练信号中的占比飙升', val:'0% → 31%', pct:62, col:'var(--rose)', soft:'var(--rose-soft)', body:'短短两年内，规则几何奖励强化学习从 0%（2023–2024）蹿升至 26%（2025）和 31%（2026）；纯 SFT 从 86% 降至 42%；免训练推理期技巧稳定在 24%–27%。', note:'几何可验证性促成了 RLVR 爆发，同时也催生了对过程/证据奖励的刚需。' }
+    ],
+    openChartTitle: '五个具体开放问题（§7.3 研究议程）',
+    openChartHint: '点击左侧任意节点，右侧展开核心死结与可证伪的进展判据。',
+    open5: [
+      { id:'01', track:'架构统一', col:'var(--blue)', soft:'var(--blue-soft)', short:'单 Token 空间统一', metric:'聊天不降 + 专家级 Mask', title:'同一个 token 空间，能否兼顾通用聊天与专家级像素掩码？', body:'A2 离散 mask 码本与 C1 主干直读都在朝单一模型迈进，但现有系统要么靠拆出外挂解码器逃避矛盾，要么容忍粗糙边缘。至今没人严格验证：理解—定位跷跷板到底是数据不够，还是共享空间的物理容量极限？', crit:'在同一底座与同一套基准上，同时实现专家级精细 mask 且通用 VQA 零掉点。' },
+      { id:'02', track:'监督与奖励', col:'var(--gold)', soft:'var(--gold-soft)', short:'验证证据而非只看框', metric:'因果忠实度 > IoU', title:'奖励和指标如何证明“看懂了证据”，而不只是“框重叠了”？', body:'纯结果 IoU 奖励会给“靠语言常识猜对”或“放大了图却根本没看”的模型发满分。过程奖励正在兴起，但代理奖励同样容易被钻空子。', crit:'证明过程/反事实奖励能真正提升因果视觉忠实度（遮住引用的区域答案就变），而非只涨表面 IoU。' },
+      { id:'03', track:'流式记忆', col:'var(--rose)', soft:'var(--rose-soft)', short:'流式记忆该忘什么', metric:'无限实时流恒定内存', title:'问题还没来之前，流式记忆到底该扔掉什么、留住什么？', body:'具身机器人与长视频直播里，提问往往在画面过去几分钟后才到达。有界 FIFO 缓存按“最旧”或“最显眼”淘汰，都预测不了用户稍后会问什么。', crit:'在固定显存与实时控制延迟下，于长程第一视角视频流中保持跨分钟的开放词回溯与身份一致。' },
+      { id:'04', track:'校准与安全', col:'var(--violet)', soft:'var(--violet-soft)', short:'学会拒答与反问', metric:'校准 ∅ 拒答 + 歧义反问', title:'如何让定位模型学会“没有就拒答、有歧义就反问”？', body:'重叠度奖励永远鼓励硬画一个框，从不奖励拒答；文本安全对齐也迁不到画框与点击上，导致医疗误诊病灶、GUI 误点风险居高不下。', crit:'跨查询难度与领域实现校准的空目标拒答，并在遇到歧义提问时主动反问澄清而非瞎蒙。' },
+      { id:'05', track:'算力成本', col:'var(--cyan)', soft:'var(--cyan-soft)', short:'第二眼到底值不值', metric:'固定预算 精度–成本曲线', title:'什么时候“再看一眼”才划算？（跨四阶段停止策略）', body:'现有榜单把单步模型和来回放大 10 轮的 Agent 放一起只比精度，完全隐瞒算力成本；甚至过长思考链有时反而降点。', crit:'跨四阶段学出预测“多看一眼边际收益”的停止策略，并在固定场景预算下用精度–成本曲线评测。' }
+    ],
+    gallery: [
+      ['assets/fig/hero.jpg','封面 · 一次提问，一次精准捕获','Cover'],
+      ['assets/fig/concept.jpg','Fig. 1 · 领域全景一图看懂','§1'],
+      ['assets/fig/atlas.jpg','Fig. 2 · 代表性工作年代图谱','§1'],
+      ['assets/fig/organization.jpg','Fig. 3 · 全篇综述组织结构','§1'],
+      ['assets/fig/workflow.jpg','Fig. 4 · 四阶段前向链路标注','§2'],
+      ['assets/fig/checklist.jpg','Fig. 5 · 六项可比性报告清单','§2'],
+      ['assets/fig/trends.jpg','Fig. 6 · 文献年度与路线趋势','§2'],
+      ['assets/fig/look.jpg','Fig. 7 · Look 保几何感知编码','§3'],
+      ['assets/fig/link.jpg','Fig. 8 · Link 六种输出接口','§4'],
+      ['assets/fig/learn.jpg','Fig. 9 · Learn RLVR 与免训练技巧','§5'],
+      ['assets/fig/loop.jpg','Fig. 10 · Loop 记忆机制与主动闭环','§6'],
+      ['assets/fig/benchmarks.jpg','Fig. 11 · 多模态评测基准地图','§7'],
+      ['assets/fig/grounding_checks.jpg','Fig. 12 · 各模态核验单元与典型失效','§7']
+    ],
+    ciEyebrow: '引用与配套工程资源', ciTitle: 'Citation 与配套开源资产',
+    resTitle: '1,167 篇交互检索库与完整论文 PDF',
+    resDesc: '支持按 Link 接口家族（A–D）、场景（图像/视频/3D/音画/GUI/遥感/医疗/具身）与年代实时筛选全部 1,167 篇文献，或下载完整编译版 PDF。',
+    copyBib: '复制 BibTeX', copiedBib: '已复制 ✓', copyFail: '请手动复制',
+    enHomeBtn: '论文检索库 (1,167)', dlPdfBtn: '下载论文 PDF',
+    footerLeft: 'From Semantics to Geometry · Ming Dai · 2026',
+    footerRight: '四阶段正交框架（Look · Link · Learn · Loop）· 任何分数都应在声明 Look 与 Loop 预算后比较。'
+  }
+};
+
+/* ==========================================================================
+   HELPERS & CHAPTER CONTENT (§1 – §7)
+   ========================================================================== */
+function makeBars(rows) {
+  return rows.map(r => `
+    <div class="mbar-row">
+      <div class="mbar-lbl" title="${r.l}">${r.l}</div>
+      <div class="mbar-track"><div class="mbar-fill" style="width:${r.w}%;background:${r.c}"></div></div>
+      <div class="mbar-val" style="color:${r.c}">${r.v}</div>
+    </div>`).join('');
+}
+
+function cardsHTML(list) {
+  return `<div class="sc-list">${list.map(c => `
+    <div class="sc-card">
+      <div class="sc-h"><b>${c.t}</b>${c.tag ? `<span class="tag ${c.tc||''}">${c.tag}</span>` : ''}</div>
+      <p>${c.p}</p>
+      ${c.ev ? `<div class="sc-ev"><strong>${lang==='en'?'Takeaway / Tradeoff: ':'权衡与选型：'}</strong>${c.ev}</div>` : ''}
+    </div>`).join('')}</div>`;
+}
+
+function getChapterData(id) {
+  const en = lang === 'en';
+  const cur = subTab[id] || 0;
+
+  /* ---------- §1 INTRODUCTION ---------- */
+  if (id === 's1') {
+    const subs = en
+      ? [['1.1','One Problem & 3 Periods'],['1.2','Comparison vs. Prior Surveys']]
+      : [['1.1','合流与三个发展时期'],['1.2','与已有 6 篇综述对比']];
+    const lefts = [
+      cardsHTML(en ? [
+        { t: 'Specialist Period (2014–2022): Fused "which" & "where"', tag: 'Pre-LLM', tc: 'blue', p: 'Task-specific cross-modal fusion networks (MAttNet, LAVT, ReferFormer) solved one dataset at a time, culminating in open-set grounded detectors (Grounding DINO). Localization became generic, but language reasoning stayed shallow.', ev: 'Modern specialists (SimVG, DeRIS) explicitly decouple perception from cognition and remain strong baselines on explicit queries.' },
+        { t: 'Coupling Period (2023–2024): Attaching geometry to MLLMs', tag: 'MLLM + Interface', tc: 'cyan', p: 'Pretrained MLLMs took over query interpretation. Two interfaces dominated: emitting text coordinates (Kosmos-2, Shikra, Ferret, SeeClick) and projecting [SEG] tokens into SAM (LISA, GLaMM, PSALM, VISA).', ev: 'Handled implicit reasoning queries but exposed the understanding–grounding tradeoff.' },
+        { t: 'Reasoning-Native Period (2025–): RLVR, Inward Cuts & Loops', tag: 'Current Frontier', tc: 'rose', p: 'Three simultaneous shifts moved the frontier from the interface to training and control: verifiable geometric RL (Seg-Zero, VLM-R1), inward decoder-free/mask-token geometry (UFO, GUI-Actor, SAMTok), and memory + active zoom/seek loops (SAM 3, Sa2VA, DeepEyes, VideoSeeker).', ev: 'Single-pass inference turned into closed-loop perception.' }
+      ] : [
+        { t: '专才时期（2014–2022）：语义与定位揉在一个网络里', tag: 'Pre-LLM', tc: 'blue', p: '早期方法（MAttNet、LAVT、ReferFormer）一个任务训一套网络，到 Grounding DINO 做到开放词检测，但语言推理非常浅。', ev: '新一代专才（SimVG、DeRIS）已在单网络内显式拆分认知与感知，在直白指代题上依然极强。' },
+        { t: '耦合时期（2023–2024）：给 MLLM 外接画图能力', tag: 'MLLM 耦合', tc: 'cyan', p: '预训练 MLLM 接管了语义理解，两条路线称霸：直接吐坐标文字（Shikra、Ferret、SeeClick）和 [SEG] 接 SAM（LISA、GLaMM、PSALM、VISA）。', ev: '搞定了隐含推理题，但暴露了“训定位伤聊天”的跷跷板难题。' },
+        { c:'', t: '推理原生时期（2025–）：规则 RL + 几何内收 + 主动闭环', tag: '当前前沿', tc: 'rose', p: '三股浪潮同时爆发：① 可验证几何 RL（Seg-Zero、VLM-R1）直接优化思考链；② 主干直读与 mask 码本（UFO、GUI-Actor、SAMTok）把几何收回模型内部；③ 视频记忆库与主动缩放/寻帧（SAM 3、Sa2VA、DeepEyes、VideoSeeker）打破单步前向。', ev: '战场从“怎么外挂解码器”全面转向“怎么看、怎么训、何时再看”。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Mechanism as the unit of analysis, not task silos', tag: 'Orthogonal', tc: 'cyan', p: 'Prior surveys organize chapters by scene (2D, video, 3D, GUI), forcing the exact same mechanism—such as a [SEG] token prompting SAM—to reappear under multiple headings and hiding cross-scene laws.', ev: 'Organizing by Look / Link / Learn / Loop makes a GUI clicker, a video segmenter, and a 3D grounder directly comparable.' },
+        { t: '2025–2026 training & loop shifts treated as first-class axes', tag: 'Full Coverage', tc: 'gold', p: 'Earlier surveys largely omit verifiable geometric RL (Learn) and active zoom/seek/verification controllers (Loop), or study thinking-with-images without analyzing Link interfaces or dense pixel perception.', ev: 'This survey is the first to cover all five scenes (I, V, 3D, Audio, GUI) systematically across all four stages.' }
+      ] : [
+        { t: '按“机制”分章，而不是按“任务/模态”报菜名', tag: '机制视角', tc: 'cyan', p: '已有综述大多按图像、视频、3D 分章，结果同一个“[SEG] 接 SAM”机制在好几章反复重写，读者根本看不出跨模态的共同规律。', ev: '改用 Look / Link / Learn / Loop 后，GUI 点按钮、视频抠狗、3D 找椅子可以在同一张表里直接对比。' },
+        { t: '把 2025–2026 的 RLVR 与主动闭环提升为一等公民', tag: '全维度覆盖', tc: 'gold', p: '早期 2D/3D/指代综述普遍缺 Learn（规则 RL）与 Loop（主动再看/验证），而视觉 CoT 综述又不讨论输出接口与像素编码。', ev: '本综述首次同时在五大场景（图/视/3D/音/GUI）上拉满四个阶段的系统分析。' }
+      ])
+    ];
+    const surveyTbl = `
+      <div class="mini-tbl-wrap">
+        <table class="mini-tbl">
+          <thead><tr><th>${en?'Survey':'综述'}</th><th>${en?'Venue':'发表'}</th><th>${en?'Scenes':'场景'}</th><th>Look</th><th>Link</th><th>Learn</th><th>Loop</th></tr></thead>
+          <tbody>
+            <tr><td>Liu et al.</td><td>TNNLS'24</td><td>3D</td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-n">○</span></td><td><span class="hm-dot hm-n">○</span></td></tr>
+            <tr><td>Xiao et al.</td><td>TPAMI'26</td><td>I</td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-n">○</span></td></tr>
+            <tr><td>Shen et al.</td><td>IJCV'25</td><td>I, V</td><td><span class="hm-dot hm-n">○</span></td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-p">◐</span></td></tr>
+            <tr><td>Ding et al.</td><td>IJCV'25</td><td>I, V, 3D, A</td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-n">○</span></td><td><span class="hm-dot hm-p">◐</span></td></tr>
+            <tr><td>Su et al.</td><td>arXiv'25</td><td>I, V</td><td><span class="hm-dot hm-n">○</span></td><td><span class="hm-dot hm-n">○</span></td><td><span class="hm-dot hm-y">●</span></td><td><span class="hm-dot hm-y">●</span></td></tr>
+            <tr><td>Pantazopoulos et al.</td><td>arXiv'25</td><td>I, GUI</td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-p">◐</span></td><td><span class="hm-dot hm-n">○</span></td><td><span class="hm-dot hm-n">○</span></td></tr>
+            <tr style="background:var(--cyan-soft)"><td><strong>${en?'This Survey':'本综述'}</strong></td><td><strong>2026</strong></td><td><strong>I, V, 3D, A, GUI</strong></td><td><span class="hm-dot hm-y">●</span></td><td><span class="hm-dot hm-y">●</span></td><td><span class="hm-dot hm-y">●</span></td><td><span class="hm-dot hm-y">●</span></td></tr>
+          </tbody>
+        </table>
+      </div>`;
+    const rights = [
+      `<div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="fig-plate" data-zoom="assets/fig/atlas.jpg" data-cap="${en?'Figure 2 — Representative works by family (S, A–D, R, E) and year across the three periods.':'Figure 2 — 按家族（S 基础模型、A–D 接口、R 奖励与主动感知、E 基准）与年份整理的代表工作图谱。'}"><img src="assets/fig/atlas.jpg" alt="Representative works atlas"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>
+        <p class="fig-cap">${en?'Figure 2 — Chronological atlas spanning Specialist (2014–22), Coupling (2023–24), and Reasoning-Native (2025–26) eras.':'Figure 2 — 跨越专才期、耦合期与推理原生期的代表工作编年图谱。'}</p>
+      </div>`,
+      `<div style="display:flex;flex-direction:column;gap:12px;">
+        ${surveyTbl}
+        <p class="viz-cap">${en?'Table 1 — Coverage comparison (● systematic, ◐ partial, ○ not addressed). Scenes: I image, V video, 3D, A audio, GUI.':'Table 1 — 与已有 6 篇综述的维度覆盖对比（● 系统分析，◐ 部分提及，○ 未覆盖）。'}</p>
+      </div>`
+    ];
+    return { title: en ? '§1 Introduction: From Many Tasks to One Problem' : '§1 引言：从各自为战到统一问题', tag: en ? '3 Periods · 3 Positions' : '三时期 · 三大立场', tagCls: 'blue', subs, left: lefts[cur], right: rights[cur] };
+  }
+
+  /* ---------- §2 FRAMEWORK ---------- */
+  if (id === 's2') {
+    const subs = en
+      ? [['2.1','6-System Decomposition'],['2.2','Reporting Checklist'],['2.3','Corpus Trends (1,167)']]
+      : [['2.1','6 大代表系统拆解'],['2.2','6 项报告清单'],['2.3','1,167 篇文献趋势']];
+    const lefts = [
+      cardsHTML(en ? [
+        { t: 'Output-centered definition: geometry you can check', tag: 'Def. 1', tc: 'cyan', p: 'Whether a task is called RES, visual grounding, 3D grounding, or GUI clicking, its output G<sub>t</sub> (point, box, mask, tube, 3D region, or ∅) can be verified pixel-by-pixel against the scene.', ev: 'Two implicit decisions live inside every answer: which entity (semantic) and where it is (metric).' },
+        { t: 'Orthogonality across Look, Link, Learn, and Loop', tag: 'Table 2', tc: 'blue', p: 'Systems sharing an encoder can use opposite Link interfaces; systems sharing A1 coordinates can be trained by SFT (Qwen2.5-VL) or RLVR (Seg-Zero). Decomposing by stage isolates which decision actually drove a gain.', ev: 'The six canonical systems on the right occupy six completely distinct combinations.' }
+      ] : [
+        { t: '以“可核验输出”统一定义接地感知', tag: '定义 1', tc: 'cyan', p: '无论叫指代分割、3D 定位还是 GUI 点按钮，输出 G<sub>t</sub>（点/框/mask/时空管/3D 区域/拒答 ∅）都能在画面上客观验对错。', ev: '每个答案里都藏着两个子决策：哪一个（语义）和在哪里（几何）。' },
+        { t: '四阶段近乎正交：把不同系统放进同一张坐标系', tag: 'Table 2', tc: 'blue', p: '同样用 A1 写坐标，Qwen2.5-VL 靠大规模 SFT，Seg-Zero 靠 IoU 规则 RLVR；同样用外部解码器，LISA 单图静态跑，SAM 3 带视频记忆库。', ev: '右侧 6 个代表系统正好占满 6 种完全不同的组合。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Why leaderboard numbers are routinely confounded', tag: 'Fairness', tc: 'rose', p: 'Published comparisons frequently hide huge differences in input resolution / crops (Look), post-hoc SAM mask refinement (Link), training mixture / zero-shot vs. fine-tuned splits (Learn), and multi-turn zoom or bidirectional video look-ahead (Loop).', ev: 'A score is only comparable when all 6 checklist fields are disclosed alongside accuracy.' }
+      ] : [
+        { t: '为什么很多榜单分数根本没法直接比？', tag: '可比性痛点', tc: 'rose', p: '论文里经常偷偷藏着四大变量：输入分辨率与切片数（Look）、有没有外挂 SAM 精修（Link）、零样本还是微调混排（Learn）、以及放大了几轮/有没有偷看未来帧（Loop）。', ev: '必须把 6 项清单和分数一起报出来，单看一个 IoU 数字毫无意义。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Divergence of Link interfaces & inward migration', tag: '644 LLM Works', tc: 'cyan', p: 'Across 2023–2026, A1 text emission (6→141) and D1 delegation (6→76) grew fastest, B1 [SEG] projection plateaued (58→50), and decoder-free C1 readout surged from 0 to 33.', ev: 'Geometry is moving back inside the backbone—and RL compatibility is a major catalyst.' },
+        { t: 'Rapid rise of verifiable geometric RL (0% → 31%)', tag: 'Learn Shift', tc: 'gold', p: 'Rule-based RLVR jumped from 0% of LLM-era methods in 2023–2024 to 26% in 2025 and 31% in 2026, while training-free steering held a steady ~25% share.', ev: 'Reflects grounding’s unique checkability advantage rather than a single backbone change.' }
+      ] : [
+        { t: 'Link 接口没有收束成一种，而是明显向模型内部回流', tag: '644 篇统计', tc: 'cyan', p: '2023–2026 年间，A1 直接写坐标（6→141）与 D1 单步外包（6→76）涨得最猛，早期明星 B1 [SEG]（58→50）已见顶回落，而无解码器 C1 直读从 0 飙到 33。', ev: '几何能力正收归主干内部，而“能否顺畅上 RL”是重要推手。' },
+        { t: 'RLVR 两年内从 0% 冲到 31%', tag: '训练迁移', tc: 'gold', p: '纯 SFT 占比从 86% 降到 42%，规则几何奖励 RL 从 0% 跳到 31%，免训练推理期技巧稳定在 24%–27%。', ev: '这是定位任务自带“可验证外挂”的直接红利。' }
+      ])
+    ];
+    const sysTbl = `
+      <div class="mini-tbl-wrap">
+        <table class="mini-tbl">
+          <thead><tr><th>System</th><th>Look</th><th>Link</th><th>Learn</th><th>Loop</th></tr></thead>
+          <tbody>
+            <tr><td><strong>LISA</strong></td><td>CLIP + SAM enc.</td><td>B1 [SEG] → SAM</td><td>Mask SFT</td><td>–</td></tr>
+            <tr><td><strong>Qwen2.5-VL</strong></td><td>Native resolution</td><td>A1 text coords</td><td>Large-scale SFT</td><td>Time encoding</td></tr>
+            <tr><td><strong>UFO</strong></td><td>ViT patch grid</td><td>C1 patch readout</td><td>SFT</td><td>–</td></tr>
+            <tr><td><strong>Seg-Zero</strong></td><td>MLLM encoder</td><td>A1 pts → SAM</td><td>RL (IoU reward)</td><td>–</td></tr>
+            <tr><td><strong>SAM 3</strong></td><td>Concept-prompt enc.</td><td>B prompt decoder</td><td>Promptable train</td><td>Memory bank</td></tr>
+            <tr><td><strong>VideoSeeker</strong></td><td>Slow–fast video</td><td>D1 tool calls</td><td>SFT</td><td>Frame seeking</td></tr>
+          </tbody>
+        </table>
+      </div>`;
+    const rights = [
+      `<div style="display:flex;flex-direction:column;gap:12px;">
+        ${sysTbl}
+        <div class="fig-plate" data-zoom="assets/fig/workflow.jpg" data-cap="${UI[lang].wfCap}"><img src="assets/fig/workflow.jpg" alt="Canonical workflow" style="max-height:200px;"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>
+      </div>`,
+      `<div class="fig-plate" data-zoom="assets/fig/checklist.jpg" data-cap="${en?'Figure 5 — Reporting checklist: all six fields required for fair comparison.':'Figure 5 — 六项报告清单：确保跨论文对比公平可控。'}"><img src="assets/fig/checklist.jpg" alt="Reporting checklist"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>`,
+      `<div class="fig-plate" data-zoom="assets/fig/trends.jpg" data-cap="${en?'Figure 6 — Annual output, Link family trajectories, and training signal shares (2019–2026).':'Figure 6 — 年度 LLM 占比、Link 接口演变曲线与训练信号占比变化（2019–2026）。'}"><img src="assets/fig/trends.jpg" alt="Literature trends"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>`
+    ];
+    return { title: en ? '§2 Problem Formulation, Taxonomy & Trends' : '§2 问题定义、四阶段框架与趋势', tag: en ? '1,167 Verified Works' : '1,167 篇核验语料', tagCls: 'cyan', subs, left: lefts[cur], right: rights[cur] };
+  }
+
+  /* ---------- §3 LOOK ---------- */
+  if (id === 's3') {
+    const subs = en
+      ? [['3.1','Native Res vs. Tiling'],['3.2','Semantic + Spatial'],['3.3','Video / 3D / Audio'],['3.4','Visual Prompts & Limits']]
+      : [['3.1','原生高清 vs 切块'],['3.2','语义+空间双编码'],['3.3','视频 / 3D / 音频'],['3.4','视觉提示与局限']];
+    const lefts = [
+      cardsHTML(en ? [
+        { t: 'Geometric loss sets the ceiling before reasoning begins', tag: 'Core Claim', tc: 'blue', p: 'Shrinking a 4K screenshot or aerial frame to 336×336 wipes out 12px toolbar icons, distant vehicles, and thin contours. General VQA benchmarks rarely expose this blind spot because naming the dominant object still succeeds.', ev: 'Look sets an upper bound that no later Link, Learn, or Loop stage can recover from a single pass.' },
+        { t: 'Native dynamic resolution beats AnyRes tiling', tag: '2D RoPE', tc: 'cyan', p: 'Tiling was a compatibility workaround for fixed-size encoders (336²): it splits objects across crop seams, encodes thumbnails twice, and forces the LLM to reconcile multiple local coordinate frames. Native resolution (2D RoPE) keeps one unified coordinate system.', ev: 'Pick native resolution whenever the encoder can be trained; reserve tiling only for frozen fixed-size ViTs.' },
+        { t: 'Token routing saves budget—but fails silently', tag: 'Routing Miss', tc: 'rose', p: 'Coarse-to-fine token routing encodes only salient regions at full resolution. If the selector misses a tiny target, the detail is never encoded and the LLM answers confidently from the blurry view.', ev: 'Treat routing misses as perception failures that require an uncertainty-triggered Loop zoom.' }
+      ] : [
+        { t: '几何丢失：还没开始推理，眼睛就已经糊了', tag: '核心判断', tc: 'blue', p: '把 4K 屏幕或航拍图硬压成 336×336，十几像素的小图标、细电线和远景车辆直接糊成马赛克。普通 VQA 测不出这种近视眼，因为猜出画面主角照样拿高分。', ev: 'Look 锁死了单次前向的上限，后面换再大的模型也救不回丢掉的像素。' },
+        { t: '原生动态分辨率明显强于切块（Tiling）', tag: '告别凑合', tc: 'cyan', p: '切块（AnyRes）只是早年视觉编码器尺寸锁死时的无奈凑合：它会把跨边物体劈两半、重复算缩略图，还逼着大模型拿多套局部坐标拼全局坐标。原生动态分辨率配 2D RoPE 让整图共用一套坐标系。', ev: '只要编码器能重训，一律优先原生动态分辨率；只有尺寸锁死时才用切块。' },
+        { t: '挑重点高清看（Token Routing）省算力，但会“静默漏检”', tag: '隐形风险', tc: 'rose', p: '原生高清太吃显存，于是先粗扫再对重点区域高分编码。但一旦第一步把小目标漏了，大模型根本不知道自己漏看，还会照着糊图自信瞎指。', ev: '大图稀疏目标用 Routing，同时用不确定性触发的二次缩放（Loop）兜底。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Why high resolution alone is not enough', tag: 'Invariance', tc: 'blue', p: 'CLIP/SigLIP encoders are trained to match whole images to captions, so they deliberately become invariant to small shifts—great for open-world naming, bad for crisp boundaries. DINOv2 / ConvNeXt / SAM encoders preserve edges but lack language alignment.', ev: 'Worth adding a second spatial encoder for boundary-critical masks or out-of-distribution domains (remote sensing, medical); rarely worth it for native-res points/boxes.' },
+        { t: 'Three fusion topologies: where the two streams meet', tag: 'Architecture', tc: 'cyan', p: 'Early concatenation lets the LLM see fine detail while choosing the referent (costs tokens); late cross-attention keeps LLM inputs unchanged; separate streams (LISA/SA2VA) bypass the LLM straight to SAM, protecting VQA at the cost of boundary-blind referent selection.', ev: 'Pick early fusion when "which" depends on tiny details; separate streams when reasoning is semantic and only the mask is geometric.' }
+      ] : [
+        { t: '光高清不够，还得“眼力对路”', tag: '语义 vs 边缘', tc: 'blue', p: 'CLIP/SigLIP 天生为看图说话训练，刻意学出平移不变性（认名字准、抠边缘糊）；DINOv2 / SAM 编码器正好相反，边缘极锐利但不懂复杂语义。', ev: '只有精细抠 mask 或遥感/医疗等域外图才值得加第二只眼睛；原生高清点/框任务直接用浅层特征或蒸馏更划算。' },
+        { t: '两只眼睛怎么接？（三种汇合位置）', tag: '融合拓扑', tc: 'cyan', p: '① 进 LLM 前早期拼接（选目标时看得到细节，但涨 token）；② 半路交叉注意力融合；③ 旁路直通解码器（如 LISA/SA2VA，最保聊天能力，但 LLM 做决策时碰不到边缘）。', ev: '“选哪个”本身靠细节（微小目标）选早期融合；纯语义推理+抠图选旁路分离流。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Video: sampling errors masquerade as reasoning errors', tag: 'Video', tc: 'violet', p: 'Uniform sampling drops fast actions between frames; slow–fast pooling blurs appearance so similar instances drift; keyframe-dense schemes break on late-occurring events ("the dog that later jumps").', ev: 'Look sets per-frame cost; choosing which frames to view belongs to Loop (§6.2).' },
+        { t: '3D: native metric tokens vs. rendered 2D views', tag: '3D', tc: 'cyan', p: 'Superpoints, voxels, and 3D Gaussians keep metric size and occlusion order but lack open-world vocabulary. Rendering multi-view images borrows 2D MLLM recognition but introduces view-selection errors and perspective flips ("left of sofa facing TV").', ev: 'Metric/relational queries favor native tokens; open-vocabulary queries with good coverage favor rendered views.' },
+        { t: 'Audio: the second stream models love to ignore', tag: 'Audio–Visual', tc: 'gold', p: 'Mono audio loses spatial direction (binaural helps); worse, models trained on standard benchmarks take visual shortcuts and segment the most salient object regardless of sound—immediately exposed by negative-audio tests.', ev: 'Benchmarks must include silent/negative-audio probes to verify genuine cross-modal fusion.' }
+      ] : [
+        { t: '视频：漏帧装成不会推理', tag: 'Video', tc: 'violet', p: '均匀抽帧会把瞬间动作漏在帧缝里；慢快压缩池化会把两个长得像的物体糊成一团导致漂移；关键帧高分搞不定“后来才跳起来的狗”。', ev: 'Look 负责压低单帧成本，选哪帧看交给 Loop（§6.2）。' },
+        { t: '3D：原生点云 token vs 拍 2D 多视角照片', tag: '3D', tc: 'cyan', p: '超点/体素/3DGS 保真实距离与前后遮挡，但 3D 数据少、不认识冷门物体；拍多视角照片喂 2D 大模型认识物体多，但角度选不好会把目标挡住或搞乱左右方位。', ev: '度量与空间关系用原生 token，开放词汇识别用多视角渲染。' },
+        { t: '音频：模型最爱偷懒无视的第二流', tag: 'Audio–Visual', tc: 'gold', p: '单声道丢方位（双耳音频可补）；最大病根是捷径效应——很多模型根本没听声音，只是把画面里最显眼的物体抠出来交差，一上负音频测试就露馅。', ev: '评测必须带静音/错配音频测试，确保声音真的起作用。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Visual prompts invert the direction: geometry as input', tag: '§3.4', tc: 'blue', p: 'Three ways to feed user clicks/boxes/scribbles: (1) Continuous region tokens (Ferret, Groma, OMG-LLaVA)—compact & exact, needs training; (2) Discrete pixel overlays (SoM)—zero-shot on frozen models, but marks occlude clutter; (3) Visual exemplars (SAM 3) conditioning concept segmenters.', ev: 'Use region tokens in trained interactive systems; overlays for training-free pipelines at moderate clutter.' },
+        { t: 'What Look cannot fix (Limitations)', tag: '§3.5', tc: 'rose', p: 'Unrouted crops, skipped frames, and unrendered views leave zero trace in the tokens—the model never knows evidence is missing. Moreover, undisclosed resolution/frame budgets routinely confound leaderboard gains.', ev: 'Missing evidence requires Loop (§6); fair comparison requires the 6-field checklist (§2.2).' }
+      ] : [
+        { t: '视觉提示反转方向：用户在图上画框/点点提问', tag: '§3.4', tc: 'blue', p: '三种喂法：① 提框内池化特征变 region token（Ferret、Groma，准但要训练）；② 直接把数字编号/红框 P 在原图上（SoM，免训练但密集遮挡）；③ 给示例小图找同类（SAM 3）。', ev: '自训交互系统用 region token，闭源免训练在中等密度下用像素标号叠加。' },
+        { t: '编码层的天花板（局限）', tag: '§3.5', tc: 'rose', p: '没抽到的帧、没切到的区域、没拍到的 3D 角度在输入里不留任何痕迹，模型根本不知道自己漏看了；且偷偷拉高分辨率/帧数常造成榜单虚高。', ev: '漏看只能靠 Loop（§6）回头补；报分必须公开 Look 预算。' }
+      ])
+    ];
+    const fusionSvg = `
+      <div class="viz-card">
+        <div class="mbar-head"><span>${en?'Dual-Path Fusion Topologies (§3.2)':'语义 + 空间双编码器三种汇合方式（§3.2）'}</span><span class="tag blue">Look</span></div>
+        <svg class="viz-svg" viewBox="0 0 500 225">
+          <rect x="8" y="10" width="484" height="62" rx="9" fill="var(--surface)" stroke="var(--blue)" stroke-width="1.2"/>
+          <text x="20" y="30" fill="var(--blue)" font-family="IBM Plex Mono" font-size="11" font-weight="700">1. Early Concat</text>
+          <text x="150" y="30" fill="var(--ink)" font-size="11.5" font-weight="600">[CLIP + DINOv2] → LLM → Link</text>
+          <text x="20" y="52" fill="var(--muted)" font-size="11">${en?'LLM sees fine edges for "which"; costs extra visual tokens':'LLM 选目标时看得到细节；代价是视觉 token 变多、易扰对齐'}</text>
+
+          <rect x="8" y="82" width="484" height="62" rx="9" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.2"/>
+          <text x="20" y="102" fill="var(--cyan)" font-family="IBM Plex Mono" font-size="11" font-weight="700">2. Late Cross-Attn</text>
+          <text x="150" y="102" fill="var(--ink)" font-size="11.5" font-weight="600">CLIP → LLM ⇄ Spatial Fusion</text>
+          <text x="20" y="124" fill="var(--muted)" font-size="11">${en?'LLM input stays compact; must know what to ask before seeing detail':'不改 LLM 输入长度；但 LLM 必须先想清楚问什么再去查细节'}</text>
+
+          <rect x="8" y="154" width="484" height="62" rx="9" fill="var(--surface)" stroke="var(--gold)" stroke-width="1.2"/>
+          <text x="20" y="174" fill="var(--gold)" font-family="IBM Plex Mono" font-size="11" font-weight="700">3. Separate Streams</text>
+          <text x="150" y="174" fill="var(--ink)" font-size="11.5" font-weight="600">CLIP → LLM | SAM Enc → Decoder</text>
+          <text x="20" y="196" fill="var(--muted)" font-size="11">${en?'Best VQA preservation (LISA/SA2VA); LLM never touches boundary cues':'最保通用 VQA；但 LLM 做决策时完全碰不到边界证据'}</text>
+        </svg>
+      </div>`;
+    const modTbl = `
+      <div class="mini-tbl-wrap">
+        <table class="mini-tbl">
+          <thead><tr><th>${en?'Modality':'模态'}</th><th>${en?'Dominant Bottleneck':'核心病根'}</th><th>${en?'Best Remedy':'对症解法'}</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Video</strong></td><td>${en?'Sampling errors masquerade as reasoning errors':'漏帧 / 池化抹平外观伪装成推理差'}</td><td>${en?'Slow–fast + Loop frame seek (§6.2)':'慢快压缩 + Loop 主动寻帧'}</td></tr>
+            <tr><td><strong>3D</strong></td><td>${en?'Metric tokens lack open vocab; views occlude':'原生点云缺词汇；渲染视角会遮挡'}</td><td>${en?'Metric tokens for relations; closed-loop views':'关系用点云；开放词用闭环选视角'}</td></tr>
+            <tr><td><strong>Audio</strong></td><td>${en?'Visual saliency shortcut ignores sound':'偷懒只抠画面显眼物，不听声音'}</td><td>${en?'Binaural cues + negative-audio auditing':'双耳方位 + 负音频抗捷径训练'}</td></tr>
+          </tbody>
+        </table>
+      </div>`;
+    const vpTbl = `
+      <div class="mini-tbl-wrap">
+        <table class="mini-tbl">
+          <thead><tr><th>${en?'Visual Prompt':'视觉提示方式'}</th><th>${en?'Train?':'需训练?'}</th><th>${en?'Strength':'优势'}</th><th>${en?'Failure Mode':'主要坑点'}</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Region Tokens</strong></td><td><span class="hm-dot hm-p">Y</span></td><td>${en?'Compact & exact extent':'紧凑、精准保范围'}</td><td>${en?'Needs alignment SFT':'冻结模型读不懂'}</td></tr>
+            <tr><td><strong>Pixel Overlays (SoM)</strong></td><td><span class="hm-dot hm-y">N</span></td><td>${en?'Zero-shot on closed VLMs':'免训练适配闭源模型'}</td><td>${en?'Clutter occludes pixels':'物体多时标号挡画面'}</td></tr>
+            <tr><td><strong>Visual Exemplars</strong></td><td><span class="hm-dot hm-y">N/Y</span></td><td>${en?'Direct concept prompting':'示例图块直接找同类'}</td><td>${en?'Weak on relational text':'弱于复杂语言关系'}</td></tr>
+          </tbody>
+        </table>
+      </div>`;
+    const rights = [
+      `<div class="fig-plate" data-zoom="assets/fig/look.jpg" data-cap="${en?'Figure 7 — Look: native dynamic resolution, dual-path encoders, multi-modal tokenization, and visual prompts.':'Figure 7 — Look 保几何感知编码：原生动态分辨率、双路编码器、跨模态 token 化与视觉提示。'}"><img src="assets/fig/look.jpg" alt="Look architecture"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>`,
+      fusionSvg,
+      modTbl,
+      vpTbl
+    ];
+    return { title: en ? '§3 Look: Geometry-Preserving Perception Encoding' : '§3 Look：别让“近视眼”在输入端毁掉定位', tag: en ? 'Perception Sets Ceiling' : '感知决定上限', tagCls: 'blue', subs, left: lefts[cur], right: rights[cur] };
+  }
+
+  /* ---------- §4 LINK ---------- */
+  if (id === 's4') {
+    const subs = en
+      ? [['4.1','A · Emit'],['4.2','B · Project'],['4.3','C · Read'],['4.4','D · Delegate (1-Step)'],['4.5','Decision Guide & Stats']]
+      : [['4.1','A · 直接写 (Emit)'],['4.2','B · 接解码 (Project)'],['4.3','C · 主干直读 (Read)'],['4.4','D · 单步外包 (Delegate)'],['4.5','选型指南与统计']];
+    const lefts = [
+      cardsHTML(en ? [
+        { t: 'A1: Text coordinates, points & polygons (239 LLM works)', tag: 'Fastest Growing', tc: 'blue', p: 'Writes [x1, y1, x2, y2] or clicks as plain digits or grid tokens (Shikra, Ferret, UI-TARS, Seg-Zero). Zero extra layers, and because geometry lives in sampled text, RLVR verifies rollouts for free.', ev: 'Right cut for points, boxes, GUI agents, and RLVR; wrong cut for thin irregular contours (digits are metric-blind under cross-entropy).' },
+        { t: 'A2: Discrete mask codebook tokens', tag: 'Unified AR', tc: 'cyan', p: 'Quantizes masks into a discrete vocabulary—RLE grids (Text4Seg), VQ codebooks (ArGenSeg), or compact hierarchical codes (SAMTok, HiMTok)—so text and masks share one next-token loss and direct pixel RL.', ev: 'Pick A2 when pixel masks and RLVR must share one autoregressive backbone; watch out for codebook blur on thin structures.' }
+      ] : [
+        { t: 'A1：像写字一样直接吐坐标/点位（239 篇，绝对主力）', tag: '暴涨最快', tc: 'blue', p: '大模型直接输出 [x1, y1, x2, y2] 或点击坐标（Shikra、Ferret、UI-TARS、Seg-Zero）。零新增参数；最关键是输出即文字，可以直接拿来算 IoU 跑 RLVR。', ev: '点/框/GUI 与 RLVR 首选；缺点是交叉熵把错 1 像素和错 100 像素同等惩罚，画不了细长曲线。' },
+        { t: 'A2：把 Mask 编进离散密码词典（Codebook Tokens）', tag: '统一自回归', tc: 'cyan', p: '把掩码量化成离散 token（Text4Seg、SAMTok、HiMTok），文字和 mask 共用同一个 next-token 预测目标，也能直接上像素级 RL。', ev: '想在单一自回归底座上同时出 mask 和跑 RL 时选 A2；缺点是码本压缩容易糊掉细长边缘。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'B1: [SEG] bridge token into SAM / Mask2Former (142 works)', tag: 'Plateauing', tc: 'emerald', p: 'LLM emits [SEG], projected via MLP into a promptable decoder (LISA, GLaMM, VISA, Sa2VA). Produces crisp edges, but one vector is an identity bottleneck under clutter/occlusion, and heavy mask tuning erodes general VQA.', ev: 'Plateaued in 2026 (58→50): modern variants move localization inward (attention/point prompts) and keep SAM only as a refiner.' },
+        { t: 'B2: DETR / Mask2Former query-based decoders', tag: 'Multi / Zero', tc: 'cyan', p: 'A set of learned queries attends to fused vision-language features with Hungarian matching and a native "no object" class (PSALM, HyperSeg, InstructSeg).', ev: 'Natural choice when queries refer to many targets or zero targets; architectural cost is high and sampled text carries no geometry for RL.' }
+      ] : [
+        { t: 'B1：[SEG] 桥接 token 外挂 SAM（142 篇，已见顶回落）', tag: '进入平台期', tc: 'emerald', p: 'LLM 吐一个 [SEG] 隐向量经 MLP 喂给 SAM/Mask2Former（LISA、GLaMM、Sa2VA）。边缘最锐利，但单向量容易在遮挡/相似干扰下指错人，且猛训极伤通用聊天。', ev: '2025 见顶（58 篇）2026 回落（50 篇）；新趋势是把定位拉回主干，SAM 退居可选精修器。' },
+        { t: 'B2：DETR 式多组 Query 解码器', tag: '原生多/零目标', tc: 'cyan', p: '一组候选查询向量经匈牙利匹配一次吐出多个目标，没匹配上的天然归为“无物体”（PSALM、HyperSeg）。', ev: '多目标与空目标（∅）最优雅的集合方案；缺点是结构重、同样不好直接接 RLVR。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'What C1 actually reads: LLM attention vs. visual-token matching', tag: 'Zero Decoder', tc: 'violet', p: 'Not raw isolated Vision Encoder features—C1 reads signals already conditioned on the text query inside the LLM: (1) Word-to-patch attention maps from spatially faithful heads (F-LMM, EAGLE), or (2) Dot-product similarity between a learned action/query token and LLM visual tokens (GUI-Actor, UFO, MolmoPoint).', ev: 'Nearly eliminates the VQA tradeoff (backbone can stay frozen) and runs in one fast pass; costs are diffuse boundaries and patch-grid limits.' },
+        { t: 'Unified decoder-free VLM trend (e.g., Youtu-VL)', tag: 'Inward Shift', tc: 'cyan', p: 'Unified autoregressive VLMs such as Youtu-VL drop external SAM/Mask2Former heads entirely, mapping dense predictions straight out of unified visual-language logits and native coordinates without task-specific bolt-ons.', ev: 'Choose C1 when general conversation preservation and single-pass latency matter more than razor-sharp pixel contours.' }
+      ] : [
+        { t: 'C1 到底读什么？不是孤立视觉特征，而是 LLM 内部信号', tag: '无外挂解码器', tc: 'violet', p: '单看 Vision Encoder 根本不知道用户问的是谁！C1 有两种核心读法：① 直接抽 LLM 里“文字词 → 图像块”的空间注意力头拼成热力图（F-LMM、EAGLE，可完全冻结 LLM）；② 拿 LLM 吐出的指示向量，去和 LLM 输出的 visual token 逐个做点积打分（GUI-Actor、UFO、MolmoPoint）。', ev: '几乎彻底消除“训定位伤聊天”问题，单步极快；代价是注意力图边缘偏糊、受 patch 网格精度限制。' },
+        { t: '统一无解码器大模型新风向（如 Youtu-VL）', tag: '几何内收', tc: 'cyan', p: '像腾讯优图 Youtu-VL 这类统一自回归 VLM（VLUAS）彻底抛弃外挂 SAM/Mask2Former 任务头，直接在标准 VLM 架构内靠统一词表与原生 logits 兼顾检测坐标与密集分割。', ev: '当通用对话能力与单步延迟比极致边缘更重要时，优先选 C1。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Clean Boundary: Single-Step Symbolic Delegation (D1, 150 works)', tag: 'Link Only', tc: 'gold', p: 'D1 keeps the LLM 100% on the "which" side and delegates "where" across a text/symbolic API in one step: (1) Concept phrases into SAM 3 or Grounding DINO; (2) Numbered-mark selection (SoM, GroundHog) where SAM partitions first and the LLM answers "mark #3"; (3) Single-pass tool scripts.', ev: 'Zero backbone forgetting; automatically improves whenever a stronger specialist tool arrives. Wins on open-world and compositional queries.' },
+        { t: 'Where do SegAgent & DualAgent go? → Loop (§6.3)!', tag: 'Orthogonal', tc: 'rose', p: 'When symbolic delegation is wrapped in multi-turn click refinement (SegAgent placing positive/negative clicks after inspecting masks) or multi-agent verification/re-grounding (DualAgent, ReflexTrack), the iterative control and per-turn re-encoding latency belong cleanly to Loop (§6.3).', ev: 'Keeping D1 strictly single-step makes Link and Loop genuinely orthogonal.' }
+      ] : [
+        { t: '清晰边界：D1 只管“单步符号外包”（150 篇）', tag: '纯接口委派', tc: 'gold', p: '大模型一笔都不画，全程只动嘴通过文本/符号接口把画图外包给专家工具：① 输出概念短语给 SAM 3 / Grounding DINO；② 先贴号码牌再报号（SoM、GroundHog，大模型只答“选 3 号”）；③ 单步工具调用。', ev: '零遗忘、工具越强它越强；开放世界与复杂组合逻辑查询的首选。' },
+        { t: 'SegAgent / DualAgent 放哪？→ 归入 §6.3 Loop！', tag: '边界切干净', tc: 'rose', p: '像 SegAgent 那样“点一下 → 看图觉得抠多了 → 再补负点”，或 DualAgent / ReflexTrack 多轮查错重调追踪器，本质上是“用 Loop 驱动 D1”，其多轮重编码延迟与反思控制统一收归 §6.3 验证与修正循环。', ev: '单步出图归 Link，多轮看/改归 Loop，彻底消除两章打架。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Stable engineering division of labor', tag: 'Decision Guide', tc: 'cyan', p: 'GUI clicks → A1 (for RL) or C1 (for speed); Crisp masks → B1 or A1+frozen SAM refiner; Many/zero targets → B2 queries or concept-prompted tools; Keep VQA intact → Frozen C1 or D1; Open-world compositional queries → D1 delegation.', ev: 'Empty-target calibration is easiest when absence is an explicit symbol (A1/A2/D1) rather than thresholding a near-empty mask.' },
+        { t: 'What no Link interface can fix alone', tag: 'Boundary', tc: 'rose', p: 'No Link recovers resolution discarded by Look, nor prevents hallucination when Learn lacks hard negatives. Fair Link comparisons must hold Look budget, training signal, and external refiners fixed.', ev: 'Inward cuts (A1, A2, C1) win the long-term trajectory because they preserve VQA and expose geometry to RLVR.' }
+      ] : [
+        { t: '拿来即用的工程选型指南', tag: '怎么选', tc: 'cyan', p: 'GUI 点击 → 要上 RL 选 A1、要极速选 C1；极致精细边缘 → B1 或 A1+冻结 SAM 精修；多目标/空目标 → B2 或概念检测器；严禁伤聊天 → 冻结 C1 或 D1；开放世界复杂长句 → D1 调工具。', ev: '空目标拒答（∅）在“符号表达”接口（A/D）里远比在密集热力图里卡阈值好校准。' },
+        { t: '再好的接口也救不了的两件事', tag: '清醒边界', tc: 'rose', p: '任何 Link 都补不回 Look 丢掉的分辨率，也治不了 Learn 缺负样本导致的幻觉。对比不同 Link 时，必须锁死输入分辨率、训练数据与是否外挂 SAM。', ev: '长期趋势明确向内部回流（A1/A2/C1），因为兼顾通用能力与 RLVR 红利。' }
+      ])
+    ];
+    const linkBars = `
+      <div class="mbar-wrap">
+        <div class="mbar-head"><span>${en?'LLM-Era Link Corpus Share (2023–2026)':'2023–2026 各 Link 接口累计篇数'}</span><span class="tag cyan">602 Interface Works</span></div>
+        ${makeBars([
+          { l:'A1 Emit (coords/pts)', w:100, c:'var(--blue)', v:'239 (6→141)' },
+          { l:'D1 Delegate (tools)', w:63, c:'var(--gold)', v:'150 (6→76)' },
+          { l:'B1 Project ([SEG])', w:59, c:'var(--emerald)', v:'142 (58→50)' },
+          { l:'C1 Read (no decoder)', w:20, c:'var(--violet)', v:'48 (0→33)' },
+          { l:'A2+B2 (codebook/query)', w:10, c:'var(--rose)', v:'23 (0→9)' }
+        ])}
+      </div>`;
+    const linkTbl = `
+      <div class="mini-tbl-wrap">
+        <table class="mini-tbl">
+          <thead><tr><th>Design</th><th>Output</th><th>Multi/∅</th><th>RLVR</th><th>Ext.Dec</th><th>VQA</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A1 Text Coords</strong></td><td>box, pt</td><td><span class="hm-dot hm-y">✓</span></td><td><span class="hm-dot hm-y">✓</span></td><td>opt.</td><td>high</td></tr>
+            <tr><td><strong>A2 Mask Codes</strong></td><td>mask</td><td><span class="hm-dot hm-y">✓</span></td><td><span class="hm-dot hm-y">✓</span></td><td><span class="hm-dot hm-n">✗</span></td><td>high</td></tr>
+            <tr><td><strong>B1 [SEG] Bridge</strong></td><td>mask</td><td><span class="hm-dot hm-p">△</span></td><td><span class="hm-dot hm-n">✗*</span></td><td><span class="hm-dot hm-y">✓</span></td><td>reduced</td></tr>
+            <tr><td><strong>B2 Query Dec.</strong></td><td>multi</td><td><span class="hm-dot hm-y">✓</span></td><td><span class="hm-dot hm-n">✗</span></td><td><span class="hm-dot hm-y">✓</span></td><td>mod.</td></tr>
+            <tr><td><strong>C1 Readout</strong></td><td>mask, pt</td><td><span class="hm-dot hm-p">△</span></td><td><span class="hm-dot hm-p">△</span></td><td><span class="hm-dot hm-n">✗</span></td><td>kept</td></tr>
+            <tr><td><strong>D1 Delegate</strong></td><td>any</td><td><span class="hm-dot hm-y">✓</span></td><td><span class="hm-dot hm-p">△</span></td><td>tool</td><td>kept</td></tr>
+          </tbody>
+        </table>
+      </div>`;
+    const rights = [
+      `<div class="fig-plate" data-zoom="assets/fig/link.jpg" data-cap="${en?'Figure 8 — The six Link designs across Emit (A1, A2), Project (B1, B2), Read (C1), and Delegate (D1).':'Figure 8 — Link 阶段 4 大家族、6 种输出接口架构全景对比。'}"><img src="assets/fig/link.jpg" alt="Six Link designs"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>`,
+      `<div style="display:flex;flex-direction:column;gap:12px;">${linkTbl}<p class="viz-cap">${en?'* B1 [SEG] resists direct RLVR unless paired with proxy masks or specialized calibration (e.g. VideoSEG-O3).':'* B1 [SEG] 很难直接接 RLVR，通常需绕道代理奖励或专门的 [SEG] logit 校准（如 VideoSEG-O3）。'}</p></div>`,
+      `<div class="viz-card">
+        <div class="mbar-head"><span>${en?'Inside C1 Read: How Backbone Signals Become Masks/Clicks':'C1 主干直读内部机制：两类核心读法'}</span><span class="tag violet">0 Ext. Decoder</span></div>
+        <svg class="viz-svg" viewBox="0 0 500 198">
+          <rect x="8" y="10" width="484" height="82" rx="10" fill="var(--surface)" stroke="var(--violet)" stroke-width="1.3"/>
+          <text x="20" y="31" fill="var(--violet)" font-family="IBM Plex Mono" font-size="11" font-weight="700">Path 1 · Word → Patch Attention Map</text>
+          <text x="20" y="52" fill="var(--ink)" font-size="12" font-weight="600">F-LMM, EAGLE (Frozen LLM)</text>
+          <text x="20" y="73" fill="var(--muted)" font-size="11">${en?'Extract spatially faithful LLM attention heads from target word to visual patches → light upsample':'抽取目标词盯向图像块的注意力头，拼成二维热力图轻量上采样即得 mask'}</text>
+
+          <rect x="8" y="104" width="484" height="82" rx="10" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.3"/>
+          <text x="20" y="125" fill="var(--cyan)" font-family="IBM Plex Mono" font-size="11" font-weight="700">Path 2 · Query Token ⊙ Visual Tokens / Native Logits</text>
+          <text x="20" y="146" fill="var(--ink)" font-size="12" font-weight="600">GUI-Actor, UFO, MolmoPoint, Youtu-VL</text>
+          <text x="20" y="167" fill="var(--muted)" font-size="11">${en?'Match output action/mask token against LLM visual patch tokens (or native logits) in one forward pass':'用输出指示向量与 LLM 视觉 token 逐块点积打分（或直出原生 logits），单步定位'}</text>
+        </svg>
+      </div>`,
+      `<div class="viz-card">
+        <div class="mbar-head"><span>${en?'Clean Boundary: Single-Step D1 vs. Multi-Turn Loop':'边界切分：单步 D1 外包 vs 多轮 Agent 循环'}</span><span class="tag gold">Orthogonal</span></div>
+        <svg class="viz-svg" viewBox="0 0 500 198">
+          <rect x="8" y="10" width="484" height="82" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.3"/>
+          <text x="20" y="31" fill="var(--gold)" font-family="IBM Plex Mono" font-size="11" font-weight="700">§4 Link · D1 Single-Step Symbolic Delegation</text>
+          <text x="20" y="52" fill="var(--ink)" font-size="12" font-weight="600">SoM (pick mark #3) · Phrase → SAM 3 / Grounding DINO</text>
+          <text x="20" y="73" fill="var(--muted)" font-size="11">${en?'One-shot: LLM names "which" in text/marks; specialist tool draws geometry G<tspan baseline-shift="sub" font-size="76%">t</tspan>':'单步出答案：LLM 动嘴报号或吐概念词，外部专家直接画完交卷'}</text>
+
+          <rect x="8" y="104" width="484" height="82" rx="10" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.3"/>
+          <text x="20" y="125" fill="var(--rose)" font-family="IBM Plex Mono" font-size="11" font-weight="700">§6.3 Loop · Multi-Turn Verification &amp; Tool Refinement</text>
+          <text x="20" y="146" fill="var(--ink)" font-size="12" font-weight="600">SegAgent (click → inspect → re-click) · DualAgent · ReflexTrack</text>
+          <text x="20" y="167" fill="var(--muted)" font-size="11">${en?'Iterative control: inspect candidate mask, re-encode image, refine or re-ground (D1 driven by Loop)':'多轮循环：把结果画回图上自查，不对再补点或重调工具（本质是 Loop 驱动 D1）'}</text>
+        </svg>
+      </div>`,
+      `<div style="display:flex;flex-direction:column;gap:12px;">${linkBars}${linkTbl}</div>`
+    ];
+    return { title: en ? '§4 Link: Turning Hidden States into Geometry' : '§4 Link：怎么把大脑里的“意思”画到像素上', tag: en ? '4 Families · 6 Designs' : '4 大家族 · 6 种接口', tagCls: 'cyan', subs, left: lefts[cur], right: rights[cur] };
+  }
+
+  /* ---------- §5 LEARN ---------- */
+  if (id === 's5') {
+    const subs = en
+      ? [['5.1','Data Engines & Negs'],['5.2','SFT & VQA Tradeoff'],['5.3','RLVR & 3 Failures'],['5.4','Train-Free & TTS'],['5.5','Signal ↔ Link Fit']]
+      : [['5.1','数据引擎与难负例'],['5.2','SFT 与聊天跷跷板'],['5.3','RLVR 与三大翻车'],['5.4','免训练与测试时扩展'],['5.5','训练信号↔接口配对']];
+    const failInfo = {
+      loose: en
+        ? ['1. Loose Geometry','Under click-in-box or size-agnostic IoU rewards, policies game partial credit by drawing oversized boxes covering target + surroundings. Fix: box-size-aware & difficulty-aware reward shaping (GUI-G1, CurPO).']
+        : ['1. 画大框钻空子','点在框内就算对或无视目标尺寸的 IoU，会教坏模型画一个巨框把周围全包进去。解法：引入尺度感知与难度感知奖励塑形。'],
+      ent: en
+        ? ['2. Format & Entropy Collapse','Heavy format rewards strip reasoning chains down to bare coordinates; when every rollout in a GRPO group gets the same score, advantage vanishes and learning stalls. Fix: entropy control & KL regularization.']
+        : ['2. 格式/熵坍塌','格式分权重太高会把思考链全删光只吐干坐标；一组 GRPO 采样得分全相同时梯度归零、训练停滞。解法：熵控制与 KL 正则。'],
+      evid: en
+        ? ['3. Right Answer, Wrong Evidence (Most Consequential)','Pure IoU rewards pay full credit when a box is guessed via language priors or dataset bias—even when causal audits show the model ignored its own zoomed crops! Fix: process/evidence rewards & counterfactual masking.']
+        : ['3. 蒙对答案、用错证据（最致命！）','纯结果 IoU 奖励完全分不清模型是真看图还是靠常识瞎猜——因果审计发现模型常常放大了图根本没看却拿满分！解法：过程/证据奖励与反事实遮挡检查。']
+    };
+    const lefts = [
+      cardsHTML(en ? [
+        { t: 'Checkable geometry enables cheap data engines', tag: 'Auto-Label', tc: 'gold', p: 'Pseudo-labelling engines pair foundation detectors/segmenters with LLM rewriting and agreement filtering (GUI engines get exact free coordinates directly from DOM trees). Model-in-the-loop engines iteratively refine concept masks (SAM 3).', ev: 'What the engine produces matters more than raw volume.' },
+        { t: 'Hard negatives & absent targets are the most under-supplied signal', tag: 'Critical Gap', tc: 'rose', p: 'Training only on present targets teaches models to hallucinate a box on every query. Generalized multi/no-target sets and counterfactual distractors (editing one attribute) are crucial for deployment.', ev: 'Three blind spots: teacher bias → label bias, test-pool leakage, and blurry pseudo-mask boundaries. Spend human labeling on negatives & contours.' }
+      ] : [
+        { t: '可验证性让“低成本自动造数据”跑得最早', tag: '数据引擎', tc: 'gold', p: '伪标签引擎用基础检测/分割器标框 + 大模型写描述 + 交叉过滤（GUI 更爽，网页 DOM 树自带免费精准坐标）；模型在环引擎（如 SAM 3）靠人/Agent 迭代纠错扩量。', ev: '造什么题（推理改写、难负样本）远比堆数量重要。' },
+        { t: '负样本与“无目标题”是全领域最缺的信号', tag: '核心短板', tc: 'rose', p: '只拿有答案的题训，模型会养成“管它有没有，硬画一个框交差”的坏习惯。反事实干扰项与空目标样本对落地极其关键。', ev: '自动引擎有三大暗坑：老师瞎的地方学生跟着瞎、测试集撞图泄露、伪 mask 边缘糊——人工精力应专攻负例与精细边缘。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Settled loss, decisive choices: mixture, scope & cold start', tag: 'SFT', tc: 'blue', p: 'L = L_CE + λ_box L_box + λ_mask L_mask (A1 needs only L_CE; B1 needs all three). Real levers are data mixture, update scope (frozen LLM → LoRA → full FT), and short SFT cold starts that teach parseable format before RLVR.', ev: 'Joint SFT suits grounding specialists; adapter/decoupled heads suit general assistants.' },
+        { t: 'The Understanding–Grounding Tradeoff', tag: 'Catastrophic Shift', tc: 'rose', p: 'Heavy grounding SFT shortens replies, weakens instruction following, and leaks special tokens into normal chat—harshest on B1 [SEG] bridges where one hidden state competes for language and mask capacity.', ev: 'Mitigations (VQA replay, isolated adapters, frozen readout) protect chat at the cost of spatial-reasoning headroom.' }
+      ] : [
+        { t: 'Loss 早已定型，真正拉开差距的是配比、参数范围与冷启动', tag: 'SFT', tc: 'blue', p: '总损失 = 文本 CE + 框 L1/GIoU + mask BCE/Dice（A1 只要第一项，B1 三项全要）。关键在通用对话混比、冻结/LoRA/全参选择，以及给 RL 做短程格式冷启动。', ev: '垂类专才选联合 SFT，通用助手选 Adapter 隔离或冻结读出头。' },
+        { t: '著名的“理解—定位跷跷板”', tag: '核心痛点', tc: 'rose', p: '拿海量定位数据猛训大模型，会导致回答越变越短、不听指令、聊天乱吐定位符号；其中 B1 [SEG] 伤得最重，因为同一个隐状态既要聊天又要传分割指令。', ev: '混通用数据、可插拔 LoRA 或冻结 LLM 能护住聊天，但锁得越死，学新空间推理的天花板越低。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'GRPO with deterministic geometric verifiers', tag: 'RLVR', tc: 'cyan', p: 'No fragile learned reward model needed: IoU, point-in-box, Hungarian matching (multi-object), explicit "none" reward, and downstream SAM mask overlap provide cheap, undisputed rewards.', ev: 'What RL actually improves: target selection, implicit reasoning, and out-of-domain transfer on modest data.' },
+        { t: 'Sober reality check: what RL cannot fix', tag: 'Ceiling', tc: 'gold', p: 'RLVR changes WHICH region is chosen—never the resolution Look discarded or the contour precision Link cannot express. Quantized grids and external segmenters still cap boundary quality.', ev: 'Use the interactive failure inspector on the right to see the 3 RLVR failure modes and process-reward fixes.' }
+      ] : [
+        { t: '为什么定位领域最早跑通 GRPO 规则强化学习？', tag: 'RLVR', tc: 'cyan', p: '不用训脆弱的裁判模型（RM），直接拿 IoU、点在框内、多目标匈牙利匹配、空目标正确拒答或下游 SAM 掩码重合度算确定性奖励。', ev: 'RL 真正涨的是“挑对目标、隐含推理与跨域泛化”（同样少的数据，远胜死背答案的 SFT）。' },
+        { t: '清醒泼冷水：RL 绝对改不了精度上限！', tag: '能力边界', tc: 'gold', p: 'RL 只管“选哪个”，修不好 Look 已经糊掉的像素，也画不细 Link 表达不了的边缘。网格精度与外部解码器依然卡死轮廓上限。', ev: '点击右侧交互面板查看纯结果 RLVR 的三大翻车点与过程奖励解法。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Frozen backbones already know more geometry than they say', tag: 'Train-Free', tc: 'violet', p: 'Attention-head screening, activation steering (EAGLE, MAST), and visual prompting (marks/axes/crops) unlock latent localization without updating a single weight.', ev: 'Proves many errors are expression/perception bottlenecks rather than missing knowledge.' },
+        { t: 'Test-time scaling: verification is easier than generation', tag: 'TTS', tc: 'cyan', p: 'Best-of-N with existence/attention verifiers, cross-crop/zoom consensus voting, and render-and-critique loops recover tiny targets on high-res screens.', ev: 'Fails when the base model lacks the concept (zero correct samples to vote on) and scales compute linearly with N.' }
+      ] : [
+        { t: '冻结的大模型肚子里其实早知道物体在哪', tag: '免训练', tc: 'violet', p: '不改一个权重，通过筛选空间注意力头、偏移激活方向（EAGLE、MAST）或画标号变选择题，就能直接把潜藏的定位能力挖出来。', ev: '侧面印证很多错误只是“没表达出来或没看清”，而非不懂语义。' },
+        { t: '测试时扩展：挑对的比从头画更容易', tag: 'Test-Time Scaling', tc: 'cyan', p: '多采样选优（Best-of-N）、多缩放视角投票、以及把框贴回原图自我挑刺重画，在 4K 屏小图标上提分极明显。', ev: '前提是底座本来就认识该概念；如果压根不认识，采样一百次也救不了且白烧算力。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Signal and Link are tightly coupled—training drives architecture', tag: 'Key Insight', tc: 'cyan', p: 'A training signal can only optimize what it can reach. Part of the industry stampede toward A1/A2 Emit is driven by RLVR compatibility, not architectural elegance alone.', ev: 'Plan Learn and Link together: if RLVR is your main lever, pick an interface whose sampled text carries verifiable geometry.' },
+        { t: 'Special note on B1 [SEG] under RL: VideoSEG-O3 calibration', tag: 'Deep Detail', tc: 'gold', p: 'Because a sampled [SEG] token is a continuous hidden vector rather than text geometry, naive RL cannot score it cleanly—most workarounds drop [SEG] for A1 points+SAM. Keeping [SEG] inside RL requires specialized patches like VideoSEG-O3’s SEG-aware logit calibration to keep policy updates aligned with mask decoding.', ev: 'Highlights why A1/A2 dominate RLVR pipelines while B1 remains SFT-first.' }
+      ] : [
+        { t: '训练方法不能乱配接口——行业转向一半是被 RL 逼的！', tag: '全章点睛', tc: 'cyan', p: '信号只能训它“够得着”的接口。这两年大家疯狂从 B1（[SEG]）转向 A1/A2（直接吐坐标/mask 码本），一半原因不是架构多完美，而是为了能顺畅接上 RLVR！', ev: '立项时必须把 Learn 和 Link 绑在一起定：准备靠 RLVR 提分，就别选吐不出可校验文字的接口。' },
+        { t: '特别补充：B1 [SEG] 硬上 RL 的补丁（VideoSEG-O3）', tag: '前沿细节', tc: 'gold', p: '采样出的 [SEG] 是隐向量没法直接打分，多数方法只能退回吐框/点喂冻结 SAM（退化成 A1）；若坚持保留 [SEG] 跑 RL，必须做类似 VideoSEG-O3 的 SEG-aware logit calibration（[SEG] 感知 logit 矫正），防止策略更新把分割表征带偏。', ev: '精准印证了 B1 仍是 SFT 友好型接口，而 A1/A2 才是 RLVR 原生接口。' }
+      ])
+    ];
+    const failWidget = `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="fig-plate" data-zoom="assets/fig/learn.jpg" data-cap="${en?'Figure 9 — Learn: (a) Data, SFT, and GRPO RLVR with deterministic geometric verifiers; (b) Training-free steering & consensus.':'Figure 9 — Learn：（a）数据、冷启动 SFT 与确定性几何奖励 RLVR；（b）免训练注意力引导与多候选投票。'}"><img src="assets/fig/learn.jpg" alt="Learn RLVR pipeline" style="max-height:225px;"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>
+        <div class="viz-card">
+          <div class="mbar-head"><span>${en?'Inspect 3 RLVR Failure Modes':'交互查看纯结果 RLVR 三大翻车点'}</span><span class="tag rose">Reward Hacking</span></div>
+          <div class="sub-pills" id="s5FailToggle">
+            <button class="sub-pill ${s5FailMode==='loose'?'active':''}" data-fm="loose">${en?'1. Loose Box':'1. 画大框钻空子'}</button>
+            <button class="sub-pill ${s5FailMode==='ent'?'active':''}" data-fm="ent">${en?'2. Collapse':'2. 格式/熵坍塌'}</button>
+            <button class="sub-pill ${s5FailMode==='evid'?'active':''}" data-fm="evid">${en?'3. Wrong Evidence':'3. 蒙对答案用错证据'}</button>
+          </div>
+          <div class="lead-stmt" style="margin-bottom:0;--accent:var(--rose)"><strong>${failInfo[s5FailMode][0]}:</strong> ${failInfo[s5FailMode][1]}</div>
+        </div>
+      </div>`;
+    const matchTbl = `
+      <div class="mini-tbl-wrap">
+        <table class="mini-tbl">
+          <thead><tr><th>Link</th><th>${en?'Best Signal':'最佳训练信号'}</th><th>RLVR</th><th>${en?'Why / Caveat':'原因与补丁'}</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A · Emit</strong></td><td>SFT + <strong>RLVR</strong></td><td><span class="hm-dot hm-y">✓</span></td><td>${en?'Sampled coords/codes scored directly without decoder backprop':'吐文字/码本直接算 IoU，零梯度穿解码器'}</td></tr>
+            <tr><td><strong>B · Project</strong></td><td><strong>SFT</strong> (CE+Mask)</td><td><span class="hm-dot hm-n">✗*</span></td><td>${en?'Hidden [SEG] unparseable; needs proxy or SEG-aware logit calib. (VideoSEG-O3)':'[SEG] 隐向量难直评；需代理奖或 VideoSEG-O3 式 [SEG] 矫正'}</td></tr>
+            <tr><td><strong>C · Read</strong></td><td>Dense / <strong>Train-Free</strong></td><td><span class="hm-dot hm-n">✗</span></td><td>${en?'Sampled text carries no geometry to reward':'输出文字不含坐标，RLVR 没东西可奖'}</td></tr>
+            <tr><td><strong>D · Delegate</strong></td><td>Imitation + <strong>Traj RL</strong></td><td><span class="hm-dot hm-p">△</span></td><td>${en?'Multi-step credit assignment & ignored-tool risk':'需解决多步工具轨迹信用分配难题'}</td></tr>
+          </tbody>
+        </table>
+      </div>`;
+    const rights = [
+      `<div class="fig-plate" data-zoom="assets/fig/learn.jpg" data-cap="${en?'Figure 9 — Learn pipeline: data engines, SFT, RLVR, and test-time steering.':'Figure 9 — Learn 完整训练与推理期优化流水线。'}"><img src="assets/fig/learn.jpg" alt="Learn pipeline"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>`,
+      `<div class="mbar-wrap">
+        <div class="mbar-head"><span>${en?'Update Scope vs. Understanding–Grounding Tradeoff':'微调参数范围 vs 理解—定位跷跷板'}</span><span class="tag blue">§5.2</span></div>
+        ${makeBars(en ? [
+          { l:'Frozen LLM + Readout', w:96, c:'var(--emerald)', v:'VQA Kept' },
+          { l:'Isolated LoRA / Adapter', w:76, c:'var(--cyan)', v:'Balanced' },
+          { l:'Joint Full FT (A1 Emit)', w:66, c:'var(--gold)', v:'Slight Drop' },
+          { l:'Joint FT + B1 [SEG]', w:42, c:'var(--rose)', v:'High Risk' }
+        ] : [
+          { l:'冻结 LLM + 读出头', w:96, c:'var(--emerald)', v:'聊天零损' },
+          { l:'独立 LoRA / Adapter', w:76, c:'var(--cyan)', v:'相对平衡' },
+          { l:'全参微调 (A1 坐标)', w:66, c:'var(--gold)', v:'轻度衰减' },
+          { l:'联合猛训 B1 [SEG]', w:42, c:'var(--rose)', v:'最易训傻' }
+        ])}
+      </div>`,
+      failWidget,
+      `<div class="viz-card">
+        <div class="mbar-head"><span>${en?'Training-Free & Test-Time Scaling Toolkit (§5.4)':'免训练推理期招数速查（§5.4）'}</span><span class="tag violet">Frozen Weights</span></div>
+        <div class="sc-list">
+          <div class="sc-card"><div class="sc-h"><b>1. Head &amp; Activation Steering</b><span class="tag cyan">1× cost</span></div><p>${en?'Screen grounding-faithful attention heads or nudge activations along grounding directions (EAGLE, MAST).':'挑出空间忠实的注意力头，或沿定位方向微调激活值。'}</p></div>
+          <div class="sc-card"><div class="sc-h"><b>2. Best-of-N &amp; Multi-Scale Consensus</b><span class="tag gold">N× cost</span></div><p>${en?'Vote across crops, zoom scales, or rollouts using attention/existence scorers.':'跨裁剪、多缩放尺度或多次采样投票选最稳候选。'}</p></div>
+          <div class="sc-card"><div class="sc-h"><b>3. Render-and-Critique</b><span class="tag rose">Multi-turn</span></div><p>${en?'Overlay predicted box/mask back onto the image and refine until verified (bridges into Loop §6.3).':'把画出的框/mask 叠回原图自查修改（衔接 §6.3 验证循环）。'}</p></div>
+        </div>
+      </div>`,
+      matchTbl
+    ];
+    return { title: en ? '§5 Learn: Supervision, RLVR & Interface Matching' : '§5 Learn：数据、SFT、规则 RL 与接口配对', tag: en ? 'Verifiability Cuts Both Ways' : '可验证性的双刃剑', tagCls: 'gold', subs, left: lefts[cur], right: rights[cur] };
+  }
+
+  /* ---------- §6 LOOP (CLEAN 3-MECHANISM "REMEMBER · LOOK AGAIN · VERIFY & FIX") ---------- */
+  if (id === 's6') {
+    const subs = en
+      ? [['6.1','Remember (Memory)'],['6.2','Look Again (Zoom/Seek)'],['6.3','Verify & Fix (Agents)'],['6.4','Loop Limitations']]
+      : [['6.1','记：跨帧记忆与身份'],['6.2','看：缩放/寻帧/换视角'],['6.3','改：多轮查错与拒答'],['6.4','Loop 三大硬伤']];
+    const lefts = [
+      cardsHTML(en ? [
+        { t: 'Crisp definition of Loop: state recurrence + closed-loop control', tag: 'Def.', tc: 'rose', p: 'Loop breaks the single-image, one-pass assumption along three clean mechanisms: Remember across time (6.1), Look Again for new pixels/frames/views (6.2), and Verify & Fix candidate outputs (6.3). Per-frame masks are already solved by SAM 2/3 propagators—identity ownership and re-invocation are what remain hard.', ev: 'Open-loop global clip queries hit token ceilings and miss between-frame motion, motivating true stateful loops.' },
+        { t: 'Three stateful temporal regimes: who owns identity?', tag: 'Time Axis', tc: 'blue', p: '(1) Anchor-and-Propagate (VISA, Sa2VA): tracker owns identity—best masks, but LLM is blind to occlusion drift. (2) Track-then-Select (SAM 3 pipelines): proposer owns identity—great for full-video events, bounded by tracker recall. (3) Causal Streaming (SAMWISE, StreamingRVOS): fixed FIFO buffer forbids future look-ahead, re-invoking LLM on inconsistency.', ev: 'Core axis: moving identity outside the LLM sharpens masks but hides errors. Hybrids with a smart re-invocation trigger are the winners.' }
+      ] : [
+        { t: '先立清 Loop 的定义：打破“一锤子买卖”的三类闭环', tag: '清晰定义', tc: 'rose', p: '视频里“把每帧 mask 抠稳”已基本被 SAM 2/3 记忆传播器解决。Loop 彻底按功能切为三块：记（跨帧身份循环 6.1）、看（主动去拿新画面 6.2）、改（查错精修与拒答 6.3）。', ev: '开环单次抽几帧（Global Clip）装不下长视频且漏掉帧间动作，逼着领域走向真正的有状态闭环。' },
+        { t: '时间循环三大流派：时间轴上“谁管身份”？', tag: '记 · 6.1', tc: 'blue', p: '① 锚点传播（追踪器管，如 Sa2VA）：mask 最稳，但遮挡漂移后大模型瞎了改不了；② 先追踪再挑（候选器管，如 SAM 3 套路）：擅长全局事件，但上游漏检/串号神仙难救；③ 因果流式（固定缓存管，如 StreamingRVOS）：严禁偷看未来帧，异常时再唤醒大模型。', ev: '核心权衡：身份越外包，mask 越稳但大模型越难审查——未来赢家在于“何时触发大模型夺回身份权”。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Observation Loop: spending test-time compute to buy NEW pixels', tag: 'Look Again', tc: 'cyan', p: 'Unlike text CoT that stares at the same blurry tokens, active perception fetches new evidence X<sub>t+1</sub>: cropping/zooming high-res GUI screens (DeepEyes, UI-Zoomer), seeking timestamps in long video (VideoSEG-O3, VideoSeeker), or changing 3D/embodied viewpoints.', ev: 'Pays off most on tiny targets and temporally sparse events, often beating a larger LLM.' },
+        { t: 'Why "When" binds in long video (absorbing STVG insights)', tag: 'When vs. Where', tc: 'gold', p: 'In spatio-temporal video grounding, finding WHEN an event happens is far weaker than drawing WHERE the actor is—errors compound to zero, and models hallucinate plausible tubes for irrelevant queries. Active frame seeking and explicit presence tokens turn "when to look" into an inspectable decision.', ev: 'Tool-call loops pay a full turn per look; native zoom is cheaper but fixes actions at training. Watch out for fetched crops the LLM ignores!' }
+      ] : [
+        { t: '观测循环：把算力花在“再看一眼”买新证据', tag: '看 · 6.2', tc: 'cyan', p: '普通 CoT 是盯着同一张糊图死想；主动感知则是去拿新输入 X<sub>t+1</sub>：高分屏/GUI 裁剪放大（DeepEyes、UI-Zoomer）、长视频按需跳帧（VideoSEG-O3、VideoSeeker）、3D/机器人换角度再拍。', ev: '在小目标与长视频上，多看这一眼往往比换更大 LLM 管用得多。' },
+        { t: '融进原 STVG 洞见：视频里“什么时候（When）”比“在哪（Where）”难得多', tag: 'When 决定寻帧', tc: 'gold', p: '时空视频定位里时间找歪一秒、框再准也零分，且模型常给无关提问硬编轨迹。主动寻帧与显式“在场标记”把“什么时候该看”变成了可控闭环。', ev: '调工具循环每看一眼多一轮开销，原生缩放省钱但动作写死；且需警惕模型“放大了图却没看”。' }
+      ]),
+      cardsHTML(en ? [
+        { t: 'Multi-turn grounding agents = D1 Delegation driven by Loop', tag: 'Clean Cut', tc: 'violet', p: 'Instead of fetching a new view, verification & refinement loops inspect a candidate answer G<sub>t</sub> and iterate: annotator-style click → render mask → add negative click (SegAgent, IBIS-Agent) or multi-step 3D/video tool planning & re-checking (LLM-Grounder).', ev: 'Every turn re-encodes images and complicates RL credit assignment across steps.' },
+        { t: 'Tracker drift audit, multi-hypothesis voting & abstention', tag: 'Verify & Reject', tc: 'rose', p: 'In video, verification agents detect tracker failure and trigger correction agents to reclaim identity (DualAgent, ReflexTrack). Existence verifiers and attention-inside-box checks enable calibrated "no target" refusal.', ev: 'Cost scales linearly with candidates, and a verifier sharing the generator’s blind spots confirms its own mistakes.' }
+      ] : [
+        { t: '多轮工具 Agent 正式归位：本质是 Loop 驱动 D1 Delegate', tag: '改 · 6.3', tc: 'violet', p: '不是去拍新画面，而是把已经画出的候选结果 G<sub>t</sub> 叠回原图检查重改：像标注员一样“点一下 → 看 mask → 补负点”（SegAgent、IBIS-Agent），或 3D/视频里多步拆解重调工具（LLM-Grounder）。', ev: '代价是每轮重编码延迟线性增长，且多步轨迹信用分配极难。' },
+        { t: '视频抓漂移、多候选投票与拒答门控', tag: '夺回身份权', tc: 'rose', p: '视频里检查员 Agent 抓出追踪器漂移后喊纠偏 Agent 重定位（DualAgent、ReflexTrack），正好解决 6.1 的盲区；存在性检查与框内注意力检测让模型学会说“图里没有”。', ev: '隐患：若检查员和画图员共用同一个近视眼底座，会把自己的错也看顺眼。' }
+      ]),
+      cardsHTML(en ? [
+        { t: '1. No principled forgetting policy in long streams', tag: 'Memory', tc: 'rose', p: 'Unbounded videos expose drift and reappearance failures; single-referent memories also scale poorly to multi-target and multi-camera tracking.', ev: 'Recency and saliency eviction cannot anticipate future queries.' },
+        { t: '2. Fake online: bidirectional propagation cheats causality', tag: 'Causality', tc: 'gold', p: 'Most anchor-and-propagate systems silently run backward and forward over the full video, failing immediately in true real-time robotic streams.', ev: 'Causal streaming needs online triggers without future frames.' },
+        { t: '3. Leaderboards hide the number of looks & turns', tag: 'Hidden Cost', tc: 'cyan', p: 'Single-pass Link designs and 10-turn zoom/agent pipelines share one leaderboard without reporting latency, memory, or look count.', ev: 'Compare Loop designs by accuracy per look and wall-clock budget.' }
+      ] : [
+        { t: '硬伤 1：长视频记忆不知道该“忘掉”什么', tag: '遗忘难题', tc: 'rose', p: '目前没有原则性的压缩/淘汰策略，超长无剪辑视频一遇长时消失再现就漂移，多目标跨摄像头也难扩展。', ev: '按最旧或最显眼扔，预测不了未来提问。' },
+        { t: '硬伤 2：假装在线，其实偷偷双向看未来帧', tag: '因果违背', tc: 'gold', p: '大量锚点传播方法默认整段视频已在手里、双向传播刷分，真放进机器人实时流立刻抓瞎。', ev: '真在线流必须在不偷看未来帧的前提下决策。' },
+        { t: '硬伤 3：榜单隐瞒了“看了几眼、跑了几轮”', tag: '隐形算力', tc: 'cyan', p: '单步前向模型和来回放大 10 轮的 Agent 放同一张表里只比 IoU，完全掩盖延迟与显存代价。', ev: '以后必须比“每多看一眼换来的精度（accuracy per look）”。' }
+      ])
+    ];
+    const loopTriad = `
+      <div class="viz-card">
+        <div class="mbar-head"><span>${en?'Loop Architecture: Three Clean, Non-Overlapping Loops':'重排后的 Loop：记 / 看 / 改 三大独立闭环'}</span><span class="tag rose">§6 Clean Split</span></div>
+        <svg class="viz-svg" viewBox="0 0 500 226">
+          <rect x="8" y="8" width="484" height="64" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.3"/>
+          <text x="20" y="29" fill="var(--blue)" font-family="IBM Plex Mono" font-size="11" font-weight="700">6.1 Remember · Temporal State Loop (M<tspan baseline-shift="sub" font-size="76%">t</tspan> → M<tspan baseline-shift="sub" font-size="76%">t+1</tspan>)</text>
+          <text x="20" y="52" fill="var(--ink)" font-size="11.5">${en?'Anchor-Propagate · Track-then-Select · Causal Streaming (who owns identity)':'锚点传播 · 先追踪再挑 · 因果流式（跨帧记身份、防遮挡漂移）'}</text>
+
+          <rect x="8" y="81" width="484" height="64" rx="10" fill="var(--cyan-soft)" stroke="var(--cyan)" stroke-width="1.3"/>
+          <text x="20" y="102" fill="var(--cyan)" font-family="IBM Plex Mono" font-size="11" font-weight="700">6.2 Look Again · Observation Loop (Fetch New X<tspan baseline-shift="sub" font-size="76%">t+1</tspan>)</text>
+          <text x="20" y="125" fill="var(--ink)" font-size="11.5">${en?'GUI/HR Zoom · Video Frame Seek (When vs. Where) · 3D Viewpoint':'高分屏放大裁剪 · 长视频按需寻帧（融入 When 难题）· 3D 换视角'}</text>
+
+          <rect x="8" y="154" width="484" height="64" rx="10" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.3"/>
+          <text x="20" y="175" fill="var(--rose)" font-family="IBM Plex Mono" font-size="11" font-weight="700">6.3 Verify &amp; Fix · Refinement Loop (Audit G<tspan baseline-shift="sub" font-size="76%">t</tspan> → Retry / ∅)</text>
+          <text x="20" y="198" fill="var(--ink)" font-size="11.5">${en?'SegAgent Multi-Click · DualAgent Drift Audit · Multi-Hypothesis &amp; Abstention':'SegAgent 多轮补点 · DualAgent 抓追踪漂移 · 多候选投票与拒答'}</text>
+        </svg>
+      </div>`;
+    const rights = [
+      `<div class="fig-plate" data-zoom="assets/fig/loop.jpg" data-cap="${en?'Figure 10 — Loop: four temporal memory regimes and the closed-loop active perception controller.':'Figure 10 — Loop：四种时序记忆范式与“粗看 → 缩放/寻帧/换视角 → 核验”主动闭环。'}"><img src="assets/fig/loop.jpg" alt="Loop memory and active perception"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>`,
+      loopTriad,
+      loopTriad,
+      `<div class="mini-tbl-wrap">
+        <table class="mini-tbl">
+          <thead><tr><th>${en?'Memory Regime':'记忆流派'}</th><th>${en?'Identity Owner':'谁管身份'}</th><th>${en?'Best Fit':'最适用场景'}</th><th>${en?'Main Risk':'最大风险'}</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Global Clip</strong></td><td>Query (open-loop)</td><td>${en?'Short motion clips':'短片动作描述'}</td><td>${en?'Token cap / missed frames':'装不下长视频'}</td></tr>
+            <tr><td><strong>Anchor-Prop</strong></td><td>Tracker (SAM 2)</td><td>${en?'Early-visible long video':'早期可见长视频'}</td><td>${en?'Blind drift after occlusion':'遮挡漂移大模型看不见'}</td></tr>
+            <tr><td><strong>Track-Select</strong></td><td>Proposer tubes</td><td>${en?'Event / multi-target':'全局事件/多目标'}</td><td>${en?'Upstream miss unfixable':'上游漏检/串号没救'}</td></tr>
+            <tr><td><strong>Streaming</strong></td><td>O(1) FIFO buffer</td><td>${en?'Robotics / live video':'机器人/实时直播'}</td><td>${en?'Evicted object forgotten':'久隐被挤出缓存'}</td></tr>
+          </tbody>
+        </table>
+      </div>`
+    ];
+    return { title: en ? '§6 Loop: Remember, Look Again & Verify' : '§6 Loop：记（记忆）、看（主动感知）、改（验证精修）', tag: en ? '3 Clean Loop Axes' : '三轴正交重构', tagCls: 'rose', subs, left: lefts[cur], right: rights[cur] };
+  }
+
+  /* ---------- §7 ARENAS, EVALUATION & OPEN PROBLEMS ---------- */
+  const subs = en
+    ? [['7.1','5 Deployment Arenas'],['7.2','Metric Pathologies'],['7.3','5 Open Problems']]
+    : [['7.1','五大场景卡点'],['7.2','基准与指标暗坑'],['7.3','五个开放问题']];
+  const lefts = [
+    cardsHTML(en ? [
+      { t: 'One binding stage dominates each arena', tag: 'Bottleneck Law', tc: 'violet', p: 'Every deployment runs all four stages, yet gains elsewhere are mostly wasted until the arena’s binding constraint is relaxed: Loop for video & embodied latency, Look for GUI resolution & 3D/audio representation, and Learn for remote sensing & medical shift/calibration.', ev: 'Check Table 4 on the right before picking where to spend engineering budget.' },
+      { t: 'Natural Video & STVG: Loop binds', tag: 'Video', tc: 'rose', p: 'Static image referring is mature; in video (RVOS & STVG), propagators handle per-frame masks while discriminative keyframe selection, motion-only phrasing, and identity reappearance remain the bottleneck.', ev: 'Invest in when-to-look triggers and drift auditing, not heavier mask heads.' },
+      { t: 'Remote Sensing & Medicine: Learn & calibration bind', tag: 'Safety-Critical', tc: 'gold', p: 'In medical imaging, a confident mask on a nonexistent lesion is worse than no answer. Overlap rewards must be paired with calibrated rejection and clinical-evidence verification.', ev: 'Accuracy without calibration is unusable in high-stakes domains.' }
+    ] : [
+      { t: '木桶定律：每个落地场景都有第一道“卡脖子”环节', tag: '瓶颈诊断', tc: 'violet', p: '短板没补上，优化其他阶段基本白忙活：视频与具身卡在 Loop，GUI 卡在 Look（分辨率），3D 与音视频卡在 Look（表征/视角），遥感与医疗卡在 Learn（数据偏移与校准）。', ev: '立项前先看右侧 5 大场景瓶颈对照表，决定算力和精力砸在哪。' },
+      { t: '自然视频与时空定位（STVG）：卡在 Loop', tag: 'Video', tc: 'rose', p: '静态图已经非常卷，视频逐帧抠图也由追踪器兜住了；真正翻车的是选错关键帧、单帧看不出动作、以及遮挡再现跟丢身份。', ev: '精力应花在寻帧与纠偏触发器，而不是继续卷 mask 解码器。' },
+      { t: '遥感与医疗影像：卡在 Learn 与校准拒答', tag: '高风险场景', tc: 'gold', p: '专家标注稀缺且分布偏移极大；医疗里“无中生有自信抠出一个病灶”比漏检还致命，训练必须教会校准拒答与医学依据核查。', ev: '没有校准拒答的高 IoU 在临床上根本不敢用。' }
+    ]),
+    cardsHTML(en ? [
+      { t: 'Metric pathologies: every standard metric rewards a shortcut', tag: 'Critical Audit', tc: 'rose', p: 'cIoU lets big objects hide small-target failures (use gIoU); Acc@0.5 equates sloppy and tight boxes; frame-averaged J&F forgives late video identity switches; click-in-box penalizes valid executions; empty-target accuracy rewards over-refusal unless paired with present accuracy.', ev: 'Deepest flaw: all of them measure output overlap, never whether the right visual evidence was used.' },
+      { t: 'Saturation, label noise & 4 reproducibility traps', tag: 'RefCOCO Audit', tc: 'gold', p: 'Re-annotation exposed substantial label errors in RefCOCO, making tiny gains mere regression checks. Meanwhile, undisclosed Look resolution, external SAM refiners, zero-shot vs. FT mixing, and corpus leakage invalidate single-number rankings.', ev: 'Always report the 6-field checklist (§2.2) alongside diagnostic perception-vs-reasoning splits.' }
+    ] : [
+      { t: '指标病态：几乎每个常用指标都有作弊捷径', tag: '戳穿水分', tc: 'rose', p: 'cIoU 按全库像素求和（大物体霸屏掩盖小目标全错，应看 gIoU）；Acc@0.5 让勉强擦边拿满分；帧平均 J&F 纵容后半段跟错人；GUI 框内点击会误杀实际可触发的点击。', ev: '共同死穴：全都只看“结果重合度”，不管模型是不是靠猜蒙对的。' },
+      { t: '老基准饱和标错 + 4 大复现猫腻', tag: '评测失真', tc: 'gold', p: '重标发现 RefCOCO 本身含不少错标，涨零点几个点只能当回归测试。再加上隐藏分辨率/缩放轮数、外挂 SAM、零样本与微调混排、数据泄露，单看榜单数字极易被误导。', ev: '必须强制配齐 6 项报告清单，并使用拆分感知与推理的诊断基准。' }
+    ]),
+    cardsHTML(en ? [
+      { t: '1. Unified token space · 2. Evidence-certifying rewards', tag: 'Arch & RL', tc: 'blue', p: 'Can one token space achieve specialist masks with zero VQA drop? And how do process/counterfactual rewards certify causal visual faithfulness without being gamed?', ev: 'Jump to Band 4 (Open 5 Roadmap) below for interactive progress criteria.' },
+      { t: '3. Query-anticipating streaming memory · 4. Calibrated abstention · 5. Accuracy-per-look stopping', tag: 'Loop & Trust', tc: 'rose', p: 'Deciding what to forget before queries arrive, transferring safety/refusal calibration to boxes and clicks, and evaluating active loops on fixed-budget accuracy–cost curves.', ev: 'Progress on these 5 concrete questions—not just bigger backbones—determines real-world dependability.' }
+    ] : [
+      { t: '1. 单 Token 空间统一 · 2. 过程/证据忠实奖励', tag: '架构与训练', tc: 'blue', p: '一个词表空间到底能不能兼顾聊天不降与专家级 mask？如何验证过程奖励真的让模型“看了证据”，而不仅是换个方式刷分？', ev: '下滑到第 4 板块“五大难题路线图”可逐个点击查看可证伪判据。' },
+      { t: '3. 流式记忆淘汰 · 4. 校准拒答/反问 · 5. 精度–成本停止策略', tag: '闭环与可信', tc: 'rose', p: '问题还没来之前该扔掉什么历史画面？如何让拒答与歧义反问变成一等输出？如何用固定预算下的精度–成本曲线决定“第二眼值不值”？', ev: '解决这 5 个硬骨头，比单纯把模型做大重要得多。' }
+    ])
+  ];
+  const arenaTbl = `
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="mini-tbl-wrap">
+        <table class="mini-tbl">
+          <thead><tr><th>${en?'Arena':'场景'}</th><th>${en?'Binds':'卡点'}</th><th>${en?'Core Difficulty':'主要难点'}</th><th>${en?'Rep.':'代表'}</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Images &amp; Video</strong></td><td><span class="tag rose">Loop</span></td><td>${en?'Motion phrases, multi/∅, occlusion drift':'动作指代、多/空目标、遮挡漂移'}</td><td>Sa2VA</td></tr>
+            <tr><td><strong>3D &amp; Audio</strong></td><td><span class="tag blue">Look</span></td><td>${en?'Viewpoint ambiguity, misleading sound':'视角遮挡歧义、负音频捷径'}</td><td>SeeGround</td></tr>
+            <tr><td><strong>GUI / Screen</strong></td><td><span class="tag blue">Look</span></td><td>${en?'Tiny 12px icons on 4K displays':'4K 屏十几像素小图标'}</td><td>UI-TARS</td></tr>
+            <tr><td><strong>Remote &amp; Med</strong></td><td><span class="tag gold">Learn</span></td><td>${en?'Domain shift, scarce labels, false lesions':'域偏移、缺标注、假病灶致命'}</td><td>GeoGround</td></tr>
+            <tr><td><strong>Embodied</strong></td><td><span class="tag rose">Loop</span></td><td>${en?'Causal latency, egocentric long horizon':'严禁看未来、毫秒延迟长记忆'}</td><td>OnlineSI</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="fig-plate" data-zoom="assets/fig/grounding_checks.jpg" data-cap="${en?'Figure 12 — What each modality must output and verify, and its typical failure.':'Figure 12 — 各模态需要输出与核验的几何单元及其典型失效模式。'}"><img src="assets/fig/grounding_checks.jpg" alt="Grounding checks per modality" style="max-height:195px;"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>
+    </div>`;
+  const rights = [
+    arenaTbl,
+    `<div class="fig-plate" data-zoom="assets/fig/benchmarks.jpg" data-cap="${en?'Figure 11 — Benchmark map by input regime (columns) and query difficulty Q1–Q4 (rows).':'Figure 11 — 按输入模态（列）与查询难度 Q1–Q4（行）绘制的评测基准地图。'}"><img src="assets/fig/benchmarks.jpg" alt="Benchmark map"/><span class="zoom-pill">${UI[lang].zoomLabel}</span></div>`,
+    `<div class="viz-card">
+      <div class="mbar-head"><span>${en?'Five Open Problems Mapped to the Four Stages':'五大开放问题与四阶段映射'}</span><span class="tag violet">§7.3 Agenda</span></div>
+      <div class="sc-list">
+        ${UI[lang].open5.map(o => `<div class="sc-card" style="padding:9px 12px;"><div class="sc-h"><b>OPEN ${o.id} · ${o.short}</b><span class="tag" style="background:${o.soft};color:${o.col};border-color:transparent">${o.track}</span></div><p style="font-size:12.4px;">${o.crit}</p></div>`).join('')}
+      </div>
+    </div>`
+  ];
+  return { title: en ? '§7 Arenas, Evaluation & Open Problems' : '§7 落地场景、评测批判与五大开放问题', tag: en ? '5 Arenas · 5 Open Problems' : '5 场景 · 5 难题', tagCls: 'violet', subs, left: lefts[cur], right: rights[cur] };
+}
+
+/* ==========================================================================
+   MASTER RENDERERS
+   ========================================================================== */
+function renderChrome() {
+  const t = UI[lang];
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  document.title = t.pageTitle;
+  document.getElementById('navLinks').innerHTML = t.nav.map(x => `<a href="${x[0]}">${x[1]}</a>`).join('');
+  document.getElementById('navExplorer').textContent = t.explorerBtn;
+
+  document.getElementById('fwEyebrow').textContent = t.fwEyebrow;
+  document.getElementById('fwTitle').textContent = t.fwTitle;
+  document.getElementById('fwSeg').innerHTML = t.fwSegs.map(s =>
+    `<button class="seg-btn ${fwView===s[0]?'active':''}" data-fw="${s[0]}"><span class="sn">${s[1]}</span>${s[2]}</button>`).join('');
+  document.querySelectorAll('#fwSeg .seg-btn').forEach(b => b.addEventListener('click', () => { fwView = b.dataset.fw; renderChrome(); renderFramework(); }));
+
+  document.getElementById('chEyebrow').textContent = t.chEyebrow;
+  document.getElementById('chTitle').textContent = t.chTitle;
+  document.getElementById('chNote').textContent = t.chNote;
+  document.getElementById('chapRail').innerHTML = t.chRail.map(c =>
+    `<button class="chap-btn ${currentChap===c.id?'active':''}" data-ch="${c.id}"><div class="cb-id">${c.num}</div><div class="cb-name">${c.name}</div><div class="cb-sym">${c.sym}</div></button>`).join('');
+  document.querySelectorAll('#chapRail .chap-btn').forEach(b => b.addEventListener('click', () => { currentChap = b.dataset.ch; renderChapter(); }));
+
+  document.getElementById('fiEyebrow').textContent = t.fiEyebrow;
+  document.getElementById('fiTitle').textContent = t.fiTitle;
+  document.getElementById('findSeg').innerHTML = t.fiSegs.map(s =>
+    `<button class="seg-btn ${findMode===s[0]?'active':''}" data-fv="${s[0]}"><span class="sn">${s[1]}</span>${s[2]}</button>`).join('');
+  document.querySelectorAll('#findSeg .seg-btn').forEach(b => b.addEventListener('click', () => { findMode = b.dataset.fv; renderChrome(); renderFindings(); }));
+
+  document.getElementById('ciEyebrow').textContent = t.ciEyebrow;
+  document.getElementById('ciTitle').textContent = t.ciTitle;
+  document.getElementById('resCard').innerHTML = `
+    <div><h4>${t.resTitle}</h4><p>${t.resDesc}</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button class="act-btn primary" id="copyBib">${t.copyBib}</button>
+      <a class="act-btn" href="index.html#papers">${t.enHomeBtn}</a>
+      <a class="act-btn" href="paper/multimodal-grounded-perception-survey.pdf">${t.dlPdfBtn}</a>
+    </div>`;
+  document.getElementById('copyBib').addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    try { await navigator.clipboard.writeText(document.getElementById('bibText').textContent); btn.textContent = UI[lang].copiedBib; setTimeout(() => { btn.textContent = UI[lang].copyBib; }, 1600); }
+    catch { btn.textContent = UI[lang].copyFail; }
+  });
+  document.getElementById('siteFooter').innerHTML = `<span>${t.footerLeft}</span><span>${t.footerRight}</span>`;
+}
+
+function renderHero() {
+  const t = UI[lang];
+  const curT = t.theses[thesisIdx];
+  document.getElementById('heroSection').innerHTML = `
+    <div class="hero-grid">
+      <div>
+        <div class="meta-line"><span class="meta-dot"></span>${t.heroMeta}</div>
+        <h1>From Semantics to<br/><span class="grad">Geometry</span></h1>
+        <p class="hero-sub">${t.heroSub}</p>
+        <div class="hero-author">Ming Dai <span>${t.heroAuthorNote}</span></div>
+        <p class="hero-abstract">${t.heroAbstract}</p>
+        <div class="hero-actions">
+          <a class="act-btn primary" href="paper/multimodal-grounded-perception-survey.pdf">${t.btnPdf}</a>
+          <a class="act-btn" href="https://github.com/Dmmm1997/awesome-multimodal-perception" target="_blank" rel="noopener">${t.btnGithub}</a>
+          <a class="act-btn" href="index.html#papers">${t.btnExplorer}</a>
+          <a class="act-btn" href="#cite">${t.btnBib}</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/fig/hero.jpg" alt="One query, one catch cover visual" data-zoom="assets/fig/hero.jpg" data-cap="${t.coverCap}"/>
+        <div class="hero-overlay">
+          <div class="hero-loop-chips">
+            <span class="hl-chip"><em>01</em>Look</span>
+            <span class="hl-chip c2"><em>02</em>Link</span>
+            <span class="hl-chip c3"><em>03</em>Learn</span>
+            <span class="hl-chip c4"><em>04</em>Loop</span>
+          </div>
+          <button class="hero-fig-link" data-zoom="assets/fig/concept.jpg" data-cap="${t.fig1Cap}">${t.viewFig1}</button>
+        </div>
+      </div>
+    </div>
+    <div class="theses-strip">
+      <div class="theses-tabs" id="thesesTabs">
+        ${t.theses.map((th, i) => `
+          <button class="thesis-pill ${i===thesisIdx?'active':''}" data-t="${i}">
+            <div class="tp-num">${th.n}</div>
+            <div class="tp-title">${th.t}</div>
+          </button>`).join('')}
+      </div>
+      <div class="thesis-readout"><span>${curT.d}</span><code>${curT.s}</code></div>
+    </div>`;
+  document.querySelectorAll('#thesesTabs .thesis-pill').forEach(b => b.addEventListener('click', () => { thesisIdx = +b.dataset.t; renderHero(); }));
+  bindZoomables();
+}
+
+function renderFramework() {
+  const t = UI[lang];
+  const en = lang === 'en';
+  const el = document.getElementById('fwStage');
+  if (fwView === 'tax') {
+    const cxArr = [100, 295, 490, 685, 880];
+    const cur = t.taxCols[fwTaxIdx] || t.taxCols[0];
+    const branchesSvg = t.taxCols.map((c, i) => {
+      const cx = cxArr[i], bx = cx - 87, act = i === fwTaxIdx;
+      const wire = `M 490 56 C 490 86, ${cx} 76, ${cx} 114`;
+      const rows = c.items.map((it, j) => {
+        const ry = 168 + j * 22;
+        return `<g class="svg-subrow" data-goch="${c.ch}" data-gosub="${j}">
+          <rect x="${bx+7}" y="${ry}" width="160" height="19" rx="5" fill="${c.soft}" opacity="${act ? 0.55 : 0.14}"/>
+          <text x="${bx+12}" y="${ry+13}" fill="${c.color}" font-family="IBM Plex Mono" font-size="9.5" font-weight="700">${it[0]}</text>
+          <text x="${bx+36}" y="${ry+13}" fill="var(--ink-2)" font-size="10.2" font-weight="${act ? 600 : 500}">${it[1]}</text>
+        </g>`;
+      }).join('');
+      return `
+        <path d="${wire}" fill="none" stroke="${act ? c.color : 'var(--line-strong)'}" stroke-width="${act ? 2.4 : 1.5}" opacity="${act ? 1 : 0.72}"/>
+        <g class="svg-node" data-tax="${i}">
+          <rect x="${cx-48}" y="68" width="96" height="20" rx="10" fill="${act ? c.color : 'var(--surface)'}" stroke="${c.color}" stroke-width="1.2"/>
+          <text x="${cx}" y="81.5" text-anchor="middle" fill="${act ? 'var(--primary-fg)' : c.color}" font-family="IBM Plex Mono" font-size="9.2" font-weight="700">${c.factor}</text>
+          <rect class="node-box" x="${bx}" y="114" width="174" height="174" rx="12" fill="${act ? c.soft : 'var(--surface)'}" stroke="${act ? c.color : 'var(--line-strong)'}" stroke-width="${act ? 2 : 1.1}"/>
+          <rect x="${bx+1}" y="114" width="172" height="4" rx="2" fill="${c.color}"/>
+          <text x="${bx+12}" y="135" fill="${c.color}" font-family="IBM Plex Mono" font-size="10" font-weight="700">${c.sec}</text>
+          <text x="${bx+162}" y="135" text-anchor="end" fill="${act ? c.color : 'var(--faint)'}" font-family="IBM Plex Mono" font-size="10.5">${act ? '●' : '→'}</text>
+          <text x="${bx+12}" y="153" fill="var(--ink)" font-size="13" font-weight="700">${c.shortTitle}</text>
+          <line x1="${bx+10}" y1="162" x2="${bx+164}" y2="162" stroke="var(--line)" stroke-dasharray="2 2"/>
+        </g>
+        ${rows}`;
+    }).join('');
+
+    el.innerHTML = `
+      <div class="stage-card">
+        <div class="tax-svg-box">
+          <svg class="viz-svg" viewBox="0 0 980 296" aria-label="Four-stage taxonomy diagram">
+            <rect x="200" y="8" width="580" height="48" rx="12" fill="var(--surface)" stroke="var(--cyan)" stroke-width="1.5"/>
+            <text x="490" y="27" text-anchor="middle" fill="var(--ink)" font-size="12.5" font-weight="700">${t.taxRootTitle}</text>
+            <text x="490" y="45" text-anchor="middle" fill="var(--cyan)" font-family="IBM Plex Mono" font-size="10.6" font-weight="600">G<tspan baseline-shift="sub" font-size="76%">t</tspan> = Link( LLM( Look(X<tspan baseline-shift="sub" font-size="76%">t</tspan>, P), M<tspan baseline-shift="sub" font-size="76%">t</tspan> ) ),   M<tspan baseline-shift="sub" font-size="76%">t+1</tspan> = Update(M<tspan baseline-shift="sub" font-size="76%">t</tspan>, G<tspan baseline-shift="sub" font-size="76%">t</tspan>, X<tspan baseline-shift="sub" font-size="76%">t+1</tspan>)</text>
+            ${branchesSvg}
+          </svg>
+          <div class="chart-hint">
+            <span>${t.taxHint}</span>
+            <span class="mono" style="font-size:11px;color:var(--faint)">${t.taxFootText}</span>
+          </div>
+        </div>
+        <div class="tax-inspector" style="--tc:${cur.color}">
+          <div class="tax-insp-main">
+            <div class="tax-insp-top">
+              <span class="tag" style="background:${cur.soft};color:${cur.color};border-color:transparent">${cur.sec} · ${cur.factor}</span>
+              <strong>${cur.title}</strong>
+            </div>
+            <div class="tax-insp-q">${cur.q}</div>
+            <div class="tax-sub-chips">
+              ${cur.items.map((it, j) => `<button class="tax-sub-chip" data-goch="${cur.ch}" data-gosub="${j}"><span>${it[0]}</span>${it[1]}</button>`).join('')}
+            </div>
+          </div>
+          <div class="tax-insp-acts">
+            <button class="act-btn primary" data-goch="${cur.ch}" data-gosub="0">${t.taxJumpBtn}</button>
+            <button class="pill-btn" data-zoom="assets/fig/organization.jpg" data-cap="${t.taxFigCap}">${t.taxFigBtn}</button>
+          </div>
+        </div>
+      </div>`;
+    el.querySelectorAll('[data-tax]').forEach(n => n.addEventListener('click', () => { fwTaxIdx = +n.dataset.tax; renderFramework(); }));
+    el.querySelectorAll('[data-goch]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const ch = btn.dataset.goch;
+        currentChap = ch;
+        if (btn.dataset.gosub !== undefined) subTab[ch] = +btn.dataset.gosub;
+        renderChapter();
+        document.getElementById('chapters').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  } else if (fwView === 'eq') {
+    el.innerHTML = `
+      <div class="stage-card">
+        <div class="split-2">
+          <div>
+            <div class="eq-block">
+              <div class="eq-title"><span>${t.eq1Title}</span><span class="tag blue">Forward Pass</span></div>
+              <div class="eq-line">G<sub>t</sub> = <span class="c-c">Link</span>( LLM( <span class="c-b">Look</span>(X<sub>t</sub>, P), <span class="c-r">M<sub>t</sub></span> ) )</div>
+              <div class="eq-desc">${t.eq1Desc}</div>
+            </div>
+            <div class="eq-block">
+              <div class="eq-title"><span>${t.eq2Title}</span><span class="tag rose">Loop Control</span></div>
+              <div class="eq-line"><span class="c-r">M<sub>t+1</sub></span> = Update(M<sub>t</sub>, G<sub>t</sub>, X<sub>t+1</sub>) + <span class="c-v">Control</span>(Zoom · Seek · Verify · Stop)</div>
+              <div class="eq-desc">${t.eq2Desc}</div>
+            </div>
+            <div class="eq-block" style="border-color:rgba(180,83,9,0.34);">
+              <div class="eq-title"><span>${t.eq3Title}</span><span class="tag gold">Contract</span></div>
+              <div class="eq-line" style="font-size:12px;">${t.eq3Line}</div>
+              <div class="eq-desc">${t.eq3Desc}</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="fig-plate" data-zoom="assets/fig/workflow.jpg" data-cap="${t.wfCap}"><img src="assets/fig/workflow.jpg" alt="Workflow" style="max-height:220px;"/><span class="zoom-pill">${t.zoomLabel}</span></div>
+            <div class="fig-plate" data-zoom="assets/fig/checklist.jpg" data-cap="${en?'Figure 5 — Six-field reporting checklist.':'Figure 5 — 六项报告清单。'}"><img src="assets/fig/checklist.jpg" alt="Checklist" style="max-height:175px;"/><span class="zoom-pill">${t.zoomLabel}</span></div>
+          </div>
+        </div>
+      </div>`;
+  } else if (fwView === 'coord') {
+    const items = t.coords[fwCoordAxis];
+    const active = items[fwCoordIdx] || items[0];
+    const cols = ['var(--gold)','var(--emerald)','var(--blue)','var(--violet)','var(--rose)'];
+    const softs = ['var(--gold-soft)','var(--emerald-soft)','var(--blue-soft)','var(--violet-soft)','var(--rose-soft)'];
+    const n = items.length;
+    const w = Math.floor((896 - (n - 1) * 14) / n);
+    const nodes = items.map((it, i) => {
+      const x = 12 + i * (w + 14), act = i === fwCoordIdx;
+      const arr = i < n - 1 ? `<path d="M ${x+w} 68 L ${x+w+14} 68" stroke="var(--line-strong)" stroke-width="1.6"/>` : '';
+      return `${arr}<g class="svg-node" data-ci="${i}">
+        <rect class="node-box" x="${x}" y="30" width="${w}" height="76" rx="10" fill="${act ? softs[i%5] : 'var(--surface)'}" stroke="${act ? cols[i%5] : 'var(--line-strong)'}" stroke-width="${act ? 2 : 1.1}"/>
+        <text x="${x+12}" y="51" fill="${cols[i%5]}" font-family="IBM Plex Mono" font-size="11.5" font-weight="700">${it.c}</text>
+        <text x="${x+12}" y="72" fill="var(--ink)" font-size="12.5" font-weight="700">${it.n}</text>
+        <text x="${x+12}" y="92" fill="var(--muted)" font-family="IBM Plex Mono" font-size="9.8">${it.en}</text>
+      </g>`;
+    }).join('');
+    const banner = fwCoordAxis === 'CUT'
+      ? (en ? 'Direction of recent progress: moving geometry inward (D1 / B1 → A1 / A2 / C1) ──────▶' : '近年演进主方向：几何能力不断从外部向主干内部回流（D1 / B1 → A1 / A2 / C1） ──────▶')
+      : fwCoordAxis === 'Q'
+      ? (en ? 'Nested query tiers: each tier contains the previous one (Q1 ⊂ Q2 ⊂ Q3 ⊂ Q4)' : '嵌套式查询难度阶梯：每一级包含前一级，且很多论文增益仅来自某一档')
+      : (en ? 'Each deployment arena has one primary binding stage that limits accuracy first' : '每个真实落地场景都有一道首要短板（木桶效应），不解开它优化别处白忙活');
+    const coordSvg = `<svg class="viz-svg" viewBox="0 0 920 132">
+      <rect x="12" y="4" width="896" height="20" rx="5" fill="var(--cyan-soft)"/>
+      <text x="460" y="17.5" text-anchor="middle" fill="var(--cyan)" font-family="IBM Plex Mono" font-size="10.2" font-weight="700">${banner}</text>
+      ${nodes}
+    </svg>`;
+    el.innerHTML = `
+      <div class="stage-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div class="sub-pills" style="margin:0" id="coordSub">
+            ${t.coordTabs.map(ct => `<button class="sub-pill ${fwCoordAxis===ct[0]?'active':''}" data-ax="${ct[0]}">${ct[1]}</button>`).join('')}
+          </div>
+          <span class="tag gold">${t.coordHint}</span>
+        </div>
+        <div class="coord-svg-box">${coordSvg}</div>
+        <div class="lead-stmt" style="margin-bottom:0;--accent:var(--cyan);">
+          <strong>${active.c} · ${active.n} (${active.en})</strong>: ${active.d}
+        </div>
+      </div>`;
+    el.querySelectorAll('#coordSub .sub-pill').forEach(b => b.addEventListener('click', () => { fwCoordAxis = b.dataset.ax; fwCoordIdx = 0; renderFramework(); }));
+    el.querySelectorAll('[data-ci]').forEach(b => b.addEventListener('click', () => { fwCoordIdx = +b.dataset.ci; renderFramework(); }));
+  } else {
+    const s = t.gapSvg;
+    el.innerHTML = `
+      <div class="stage-card">
+        <div class="split-2">
+          <div>
+            <div style="background:#090F1E;border:1px solid var(--line-strong);border-radius:12px;padding:18px;">
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+                <span style="color:#FDA4AF;">${s.leftHead}</span>
+                <span style="color:#2DD4BF;">${s.rightHead}</span>
+              </div>
+              <svg viewBox="0 0 540 210" width="100%">
+                <line x1="264" y1="10" x2="264" y2="200" stroke="rgba(148,175,224,0.22)" stroke-dasharray="4 4"/>
+                <rect x="16" y="30" width="90" height="44" rx="7" fill="rgba(100,116,139,0.18)" stroke="#64748B" stroke-width="1.3"/>
+                <text x="61" y="50" text-anchor="middle" fill="#E2ECF9" font-size="9.8" font-weight="600">${s.l1}</text>
+                <text x="61" y="64" text-anchor="middle" fill="#94A3B8" font-family="IBM Plex Mono" font-size="8">${s.l1s}</text>
+                <path d="M 106 52 L 138 52" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <rect x="140" y="34" width="104" height="36" rx="7" fill="rgba(251,113,133,0.14)" stroke="#FB7185"/>
+                <text x="192" y="56" text-anchor="middle" fill="#FDA4AF" font-size="9.5" font-weight="600">${s.l2}</text>
+                <path d="M 132 74 L 132 108" stroke="#64748B" stroke-width="1.4" stroke-dasharray="3 3"/>
+                <rect x="14" y="110" width="236" height="32" rx="7" fill="rgba(100,116,139,0.10)" stroke="rgba(148,163,184,0.3)"/>
+                <text x="132" y="130" text-anchor="middle" fill="#94A3B8" font-size="9">${s.l3}</text>
+                <path d="M 132 142 L 132 164" stroke="#FB7185" stroke-width="1.5"/>
+                <rect x="28" y="166" width="208" height="30" rx="15" fill="rgba(251,113,133,0.16)" stroke="#FB7185"/>
+                <text x="132" y="185" text-anchor="middle" fill="#FDA4AF" font-size="9.5" font-weight="700">${s.l4}</text>
+
+                <rect x="280" y="28" width="96" height="44" rx="7" fill="rgba(96,165,250,0.16)" stroke="#60A5FA" stroke-width="1.5"/>
+                <text x="328" y="48" text-anchor="middle" fill="#F2F6FC" font-size="9.8" font-weight="600">${s.r1}</text>
+                <text x="328" y="62" text-anchor="middle" fill="#93C5FD" font-family="IBM Plex Mono" font-size="8.2">§3 Look</text>
+
+                <rect x="424" y="28" width="102" height="44" rx="7" fill="rgba(45,212,191,0.16)" stroke="#2DD4BF" stroke-width="1.5"/>
+                <text x="475" y="48" text-anchor="middle" fill="#F2F6FC" font-size="9.8" font-weight="600">${s.r2}</text>
+                <text x="475" y="62" text-anchor="middle" fill="#5EEAD4" font-family="IBM Plex Mono" font-size="8.2">§4 Link</text>
+
+                <path d="M 376 50 L 422 50" stroke="#2DD4BF" stroke-width="1.8"/>
+                <rect x="330" y="102" width="146" height="36" rx="18" fill="rgba(245,183,76,0.15)" stroke="#F5B74C" stroke-width="1.5"/>
+                <text x="403" y="124" text-anchor="middle" fill="#FDE68A" font-size="9.8" font-weight="700">${s.r3}</text>
+                <path d="M 332 72 Q 350 94 374 102" fill="none" stroke="#60A5FA" stroke-width="1.4"/>
+                <path d="M 474 72 Q 454 94 432 102" fill="none" stroke="#2DD4BF" stroke-width="1.4"/>
+                <path d="M 403 138 L 403 164" stroke="#F5B74C" stroke-width="1.8"/>
+                <rect x="286" y="166" width="234" height="30" rx="15" fill="rgba(52,211,153,0.16)" stroke="#34D399" stroke-width="1.5"/>
+                <text x="403" y="185" text-anchor="middle" fill="#6EE7B7" font-size="9.5" font-weight="700">${s.r4}</text>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="lead-stmt" style="--accent:var(--gold);">${t.gapLead}</div>
+            <div class="mini-tbl-wrap">
+              <table class="mini-tbl">
+                <thead><tr><th>${t.gapCols[0]}</th><th>${t.gapCols[1]}</th><th>${t.gapCols[2]}</th></tr></thead>
+                <tbody>${t.gapRows.map(r => `<tr><td><strong>${r[0]}</strong></td><td><code>${r[1]}</code></td><td>${r[2]}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+  bindZoomables();
+}
+
+function renderChapter() {
+  const t = UI[lang];
+  document.querySelectorAll('#chapRail .chap-btn').forEach(b => b.classList.toggle('active', b.dataset.ch === currentChap));
+  const idx = CHAP_ORDER.indexOf(currentChap);
+  const prevId = idx > 0 ? CHAP_ORDER[idx - 1] : null;
+  const nextId = idx < CHAP_ORDER.length - 1 ? CHAP_ORDER[idx + 1] : null;
+  const ch = getChapterData(currentChap);
+  const activeSub = subTab[currentChap] || 0;
+
+  const el = document.getElementById('chapStage');
+  el.innerHTML = `
+    <div class="stage-kicker">
+      <h3>${ch.title}</h3>
+      <span class="tag ${ch.tagCls}">${ch.tag}</span>
+    </div>
+    <div class="subsec-tabs" id="subsecTabs">
+      ${ch.subs.map((s, i) => `<button class="subsec-btn ${i===activeSub?'active':''}" data-si="${i}"><span class="sid">${s[0]}</span>${s[1]}</button>`).join('')}
+    </div>
+    <div class="split-2">
+      <div>${ch.left}</div>
+      <div>${ch.right}</div>
+    </div>
+    <div class="stage-footer-nav">
+      <button class="pill-btn" ${prevId ? `data-jump="${prevId}"` : 'disabled style="opacity:.35;cursor:default"'}>${t.prevBtn}</button>
+      <span class="mono">${String(idx + 1).padStart(2, '0')} / ${String(CHAP_ORDER.length).padStart(2, '0')}</span>
+      <button class="pill-btn" ${nextId ? `data-jump="${nextId}"` : 'disabled style="opacity:.35;cursor:default"'}>${t.nextBtn}</button>
+    </div>`;
+
+  el.querySelectorAll('#subsecTabs .subsec-btn').forEach(b => b.addEventListener('click', () => { subTab[currentChap] = +b.dataset.si; renderChapter(); }));
+  el.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { currentChap = b.dataset.jump; renderChapter(); }));
+  el.querySelectorAll('#s5FailToggle .sub-pill').forEach(b => b.addEventListener('click', () => { s5FailMode = b.dataset.fm; renderChapter(); }));
+  bindZoomables();
+}
+
+function renderFindings() {
+  const t = UI[lang];
+  const en = lang === 'en';
+  const el = document.getElementById('findStage');
+  if (findMode === 'trends') {
+    const cur = t.trends[activeTrendIdx] || t.trends[0];
+    const rowsSvg = t.trends.map((tr, i) => {
+      const ry = 10 + i * 44, act = i === activeTrendIdx;
+      const bw = Math.round(tr.pct * 1.24);
+      return `<g class="svg-node" data-ti="${i}">
+        <rect class="node-box" x="2" y="${ry}" width="556" height="38" rx="8" fill="${act ? tr.soft : 'var(--surface)'}" stroke="${act ? tr.col : 'var(--line)'}" stroke-width="${act ? 1.8 : 1}"/>
+        ${act ? `<rect x="2" y="${ry}" width="4" height="38" rx="2" fill="${tr.col}"/>` : ''}
+        <rect x="12" y="${ry+9}" width="34" height="20" rx="5" fill="${act ? tr.col : tr.soft}"/>
+        <text x="29" y="${ry+22.5}" text-anchor="middle" fill="${act ? 'var(--primary-fg)' : tr.col}" font-family="IBM Plex Mono" font-size="9.5" font-weight="700">${tr.id}</text>
+        <text x="54" y="${ry+23}" fill="var(--ink)" font-size="11.2" font-weight="${act ? 700 : 500}">${tr.title}</text>
+        <rect x="290" y="${ry+15.5}" width="126" height="7" rx="3.5" fill="var(--surface-2)"/>
+        <rect x="290" y="${ry+15.5}" width="${bw}" height="7" rx="3.5" fill="${tr.col}"/>
+        <text x="548" y="${ry+23}" text-anchor="end" fill="${tr.col}" font-family="IBM Plex Mono" font-size="10.2" font-weight="700">${tr.val}</text>
+      </g>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="chart-split">
+        <div class="chart-canvas">
+          <div class="mbar-head"><span>${t.trendChartTitle}</span><span class="tag cyan">6 Shifts</span></div>
+          <svg class="viz-svg" viewBox="0 0 560 280">${rowsSvg}</svg>
+          <div class="chart-hint"><span>${t.trendChartHint}</span></div>
+        </div>
+        <div class="insp-card">
+          <div class="insp-top">
+            <span class="tag" style="background:${cur.col};color:var(--primary-fg);border-color:transparent">${cur.id} · ${cur.cat}</span>
+            <span class="tag gold">${cur.val}</span>
+          </div>
+          <h4>${cur.title}</h4>
+          <p class="insp-body">${cur.body}</p>
+          <div class="insp-box"><strong>${en?'Context: ':'背景说明：'}</strong>${cur.note}</div>
+          <div class="insp-lev">
+            <div><span>A1 Emit</span><b style="color:var(--blue)">239</b></div>
+            <div><span>D1 Del.</span><b style="color:var(--gold)">150</b></div>
+            <div><span>B1 Proj.</span><b style="color:var(--emerald)">142</b></div>
+            <div><span>C1 Read</span><b style="color:var(--violet)">48↑</b></div>
+          </div>
+          <div class="insp-nav">
+            <button class="pill-btn" data-tstep="-1">${en?'← Prev':'← 上一条'}</button>
+            <span class="mono">0${activeTrendIdx + 1} / 06</span>
+            <button class="pill-btn" data-tstep="1">${en?'Next →':'下一条 →'}</button>
+          </div>
+        </div>
+      </div>`;
+    el.querySelectorAll('[data-ti]').forEach(g => g.addEventListener('click', () => { activeTrendIdx = +g.dataset.ti; renderFindings(); }));
+    el.querySelectorAll('[data-tstep]').forEach(b => b.addEventListener('click', () => { activeTrendIdx = (activeTrendIdx + (+b.dataset.tstep) + 6) % 6; renderFindings(); }));
+  } else if (findMode === 'open') {
+    const cur = t.open5[activeOpenIdx] || t.open5[0];
+    const nodesSvg = t.open5.map((o, i) => {
+      const y = 10 + i * 54, act = i === activeOpenIdx;
+      return `<g class="svg-node" data-oi="${i}">
+        <rect class="node-box" x="4" y="${y}" width="552" height="46" rx="10" fill="${act ? o.soft : 'var(--surface)'}" stroke="${act ? o.col : 'var(--line-strong)'}" stroke-width="${act ? 2 : 1.1}"/>
+        <rect x="14" y="${y+12}" width="56" height="22" rx="6" fill="${act ? o.col : o.soft}"/>
+        <text x="42" y="${y+26.5}" text-anchor="middle" fill="${act ? 'var(--primary-fg)' : o.col}" font-family="IBM Plex Mono" font-size="9.5" font-weight="700">OPEN ${o.id}</text>
+        <text x="82" y="${y+21}" fill="var(--ink)" font-size="12.2" font-weight="700">${o.short}</text>
+        <text x="82" y="${y+37}" fill="var(--muted)" font-size="10.2">${o.track} · ${o.metric}</text>
+        <text x="542" y="${y+27}" text-anchor="end" fill="${act ? o.col : 'var(--faint)'}" font-family="IBM Plex Mono" font-size="12">${act ? '●' : '→'}</text>
+      </g>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="chart-split">
+        <div class="chart-canvas">
+          <div class="mbar-head"><span>${t.openChartTitle}</span><span class="tag violet">OPEN 01–05</span></div>
+          <svg class="viz-svg" viewBox="0 0 560 282">${nodesSvg}</svg>
+          <div class="chart-hint"><span>${t.openChartHint}</span></div>
+        </div>
+        <div class="insp-card">
+          <div class="insp-top">
+            <span class="tag" style="background:${cur.col};color:var(--primary-fg);border-color:transparent">OPEN ${cur.id}</span>
+            <span class="tag" style="background:${cur.soft};color:${cur.col};border-color:transparent">${cur.track}</span>
+          </div>
+          <h4>${cur.title}</h4>
+          <p class="insp-body">${cur.body}</p>
+          <div class="insp-box emerald"><strong>${en?'Progress criterion: ':'可证伪进展判据：'}</strong>${cur.crit}</div>
+          <div class="insp-nav">
+            <button class="pill-btn" data-ostep="-1">${en?'← Prev':'← 上一题'}</button>
+            <span class="mono">0${activeOpenIdx + 1} / 05</span>
+            <button class="pill-btn" data-ostep="1">${en?'Next →':'下一题 →'}</button>
+          </div>
+        </div>
+      </div>`;
+    el.querySelectorAll('[data-oi]').forEach(g => g.addEventListener('click', () => { activeOpenIdx = +g.dataset.oi; renderFindings(); }));
+    el.querySelectorAll('[data-ostep]').forEach(b => b.addEventListener('click', () => { activeOpenIdx = (activeOpenIdx + (+b.dataset.ostep) + 5) % 5; renderFindings(); }));
+  } else {
+    el.innerHTML = `
+      <div class="grid-3">
+        ${t.gallery.map(g => `
+          <div class="gal-card" data-zoom="${g[0]}" data-cap="${g[1]}">
+            <div class="gal-img"><img src="${g[0]}" alt="${g[1]}" loading="lazy"/></div>
+            <div class="gal-meta"><strong>${g[1]}</strong><span>${g[2]} ↗</span></div>
+          </div>`).join('')}
+      </div>`;
+  }
+  bindZoomables();
+}
+
+function renderAll() {
+  renderChrome();
+  renderHero();
+  renderFramework();
+  renderChapter();
+  renderFindings();
+}
+
+/* SWITCHERS, KEYBOARD NAV & LIGHTBOX */
+document.querySelectorAll('#langSwitch button').forEach(b => {
+  b.addEventListener('click', () => {
+    lang = b.dataset.lang;
+    document.querySelectorAll('#langSwitch button').forEach(x => x.classList.toggle('active', x.dataset.lang === lang));
+    renderAll();
+  });
+});
+
+document.querySelectorAll('#themeSwitch button').forEach(b => {
+  b.addEventListener('click', () => {
+    theme = b.dataset.th;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelectorAll('#themeSwitch button').forEach(x => x.classList.toggle('active', x.dataset.th === theme));
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  const idx = CHAP_ORDER.indexOf(currentChap);
+  if (e.key === 'ArrowRight' && idx < CHAP_ORDER.length - 1) { currentChap = CHAP_ORDER[idx + 1]; renderChapter(); }
+  if (e.key === 'ArrowLeft' && idx > 0) { currentChap = CHAP_ORDER[idx - 1]; renderChapter(); }
+});
+
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCap');
+function bindZoomables() {
+  document.querySelectorAll('[data-zoom]').forEach(el => {
+    if (el.dataset.bound) return;
+    el.dataset.bound = '1';
+    el.addEventListener('click', () => {
+      lbImg.src = el.dataset.zoom;
+      lbCap.textContent = el.dataset.cap || '';
+      lb.classList.add('open');
+    });
+  });
+}
+document.getElementById('lbClose').addEventListener('click', () => lb.classList.remove('open'));
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+renderAll();
+</script>
+</body>
+</html>
