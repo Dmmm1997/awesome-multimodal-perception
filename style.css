@@ -205,17 +205,17 @@ h2{
   border:1px solid var(--line);border-radius:8px;
 }
 .tablewrap.plain{margin-top:10px}
-#linkTbl{width:100%;border-collapse:collapse;font-size:13.8px}
+#linkTbl{width:100%;border-collapse:collapse;font-size:13.2px}
 #linkTbl th{
-  padding:11px 12px;text-align:left;font-weight:600;color:var(--mid);
+  padding:10px 9px;text-align:left;font-weight:600;color:var(--mid);
   border-bottom:1px solid var(--line-strong);background:var(--bg);
-  font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;
+  font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;
 }
-#linkTbl td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+#linkTbl td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
 #linkTbl tbody tr:last-child td{border-bottom:none}
 #linkTbl tbody tr{cursor:pointer;transition:background .12s}
 #linkTbl tbody tr:hover td{background:var(--surface-alt)}
-#linkTbl .mono{font-family:var(--mono);font-size:12.5px}
+#linkTbl .mono{font-family:var(--mono);font-size:12px}
 .badge-ok{color:var(--ink);font-weight:600}
 .badge-mid{color:var(--mid);font-weight:500}
 .badge-no{color:var(--mute);font-weight:400}
@@ -354,11 +354,13 @@ footer a:hover{color:var(--ink);text-decoration:underline}
 .card img.big{max-height:78vh;margin:auto}
 .card .cap{margin-top:12px;text-align:center;font-size:13.5px;color:var(--mid)}
 
+@media(max-width:1020px){
+  .bar nav{display:none}
+}
 @media(max-width:900px){
   .hero-inner{grid-template-columns:1fr;padding:40px 20px 32px}
   .hero-art{display:none}
   .bar-inner,main,.meta-strip dl,.footer-inner{padding-left:20px;padding-right:20px}
-  .bar nav{display:none}
   .notes,.stages,.gallery{grid-template-columns:1fr}
   .plist .o{display:none}
 }
