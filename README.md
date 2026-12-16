@@ -6,7 +6,9 @@
 
 **Ming Dai**
 
-[![Paper](https://img.shields.io/badge/📄_Paper-PDF-1F3A5F?style=flat-square)](Multimodal_Grounded_Perception_Survey.pdf)
+[![Paper](https://img.shields.io/badge/📄_Paper-SSRN-1F3A5F?style=flat-square)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7781005)
+[![DOI](https://img.shields.io/badge/DOI-10.2139%2Fssrn.7781005-0F766E?style=flat-square)](https://doi.org/10.2139/ssrn.7781005)
+[![PDF](https://img.shields.io/badge/PDF-Mirror-B31B1B?style=flat-square)](Multimodal_Grounded_Perception_Survey.pdf)
 [![Project Page](https://img.shields.io/badge/🌐_Project_Page-Website-2D6CB5?style=flat-square)](https://dmmm1997.github.io/awesome-multimodal-perception/)
 [![Interactive Guide](https://img.shields.io/badge/📖_Interactive_Guide-EN%2F中文-7B5CC4?style=flat-square)](https://dmmm1997.github.io/awesome-multimodal-perception/survey_guide.html)
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
@@ -18,7 +20,7 @@ This repository accompanies our survey on **multimodal grounded perception**: an
 
 ## 📢 News
 
-- **2026.12**: We release the survey, the curated paper list, the [project page](https://dmmm1997.github.io/awesome-multimodal-perception/), and the [interactive bilingual guide (EN/中文)](https://dmmm1997.github.io/awesome-multimodal-perception/survey_guide.html).
+- **2026.12**: We release the [survey on SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7781005) (DOI: [`10.2139/ssrn.7781005`](https://doi.org/10.2139/ssrn.7781005)), the curated paper list, the [project page](https://dmmm1997.github.io/awesome-multimodal-perception/), and the [interactive bilingual guide (EN/中文)](https://dmmm1997.github.io/awesome-multimodal-perception/survey_guide.html).
 
 ## 📑 Contents
 
@@ -717,9 +719,11 @@ If you find this survey or repository useful, please cite:
 
 ```bibtex
 @article{dai2026grounded,
-  title  = {From Semantics to Geometry: A Survey of LLM-Driven Multimodal Grounded Perception},
-  author = {Dai, Ming},
-  year   = {2026},
-  url    = {https://github.com/Dmmm1997/awesome-multimodal-perception}
+  title   = {From Semantics to Geometry: A Survey of LLM-Driven Multimodal Grounded Perception},
+  author  = {Dai, Ming},
+  journal = {SSRN Electronic Journal},
+  year    = {2026},
+  doi     = {10.2139/ssrn.7781005},
+  url     = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7781005}
 }
 ```
