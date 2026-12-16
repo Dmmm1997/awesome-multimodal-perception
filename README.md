@@ -721,9 +721,9 @@ If you find this survey or repository useful, please cite:
 @article{dai2026grounded,
   title   = {From Semantics to Geometry: A Survey of LLM-Driven Multimodal Grounded Perception},
   author  = {Dai, Ming},
-  journal = {SSRN Electronic Journal},
+  journal = {Available at SSRN 7781005},
   year    = {2026},
   doi     = {10.2139/ssrn.7781005},
-  url     = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7781005}
+  url     = {https://doi.org/10.2139/ssrn.7781005}
 }
 ```
