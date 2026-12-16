@@ -567,11 +567,12 @@ footer { max-width: 1180px; margin: 0 auto; padding: 26px 24px 44px; display: fl
     </div>
     <div class="bib-box">
       <pre class="bib" id="bibText">@article{dai2026grounded,
-  title   = {From Semantics to Geometry: A Technical Survey of Multimodal Grounded Perception},
+  title   = {From Semantics to Geometry: A Survey of LLM-Driven Multimodal Grounded Perception},
   author  = {Dai, Ming},
-  journal = {Technical Report},
+  journal = {SSRN Electronic Journal},
   year    = {2026},
-  url     = {https://github.com/Dmmm1997/awesome-multimodal-perception}
+  doi     = {10.2139/ssrn.7781005},
+  url     = {https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7781005}
 }</pre>
       <div class="res-card" id="resCard"></div>
     </div>
@@ -620,7 +621,7 @@ const UI = {
     heroSub: 'A Technical Survey of Multimodal Grounded Perception',
     heroAuthorNote: '· 4 orthogonal stages (Look · Link · Learn · Loop) · 6 Link interfaces',
     heroAbstract: 'Grounded perception asks a model to answer a language or multimodal query with checkable geometry—a point, box, pixel mask, spatio-temporal tube, or 3D region. Multimodal LLMs have unified referring segmentation, visual grounding, video object grounding, 3D, audio-visual, and GUI grounding into one problem: <strong>where semantic reasoning ends and geometric estimation begins</strong>. We decompose every system into four orthogonal design choices: <strong>Look (§3)</strong>, <strong>Link (§4)</strong>, <strong>Learn (§5)</strong>, and <strong>Loop (§6)</strong>.',
-    btnPdf: 'Paper (PDF)', btnGithub: 'GitHub', btnExplorer: 'Paper Explorer (1,167)', btnBib: 'BibTeX',
+    btnSsrn: 'Paper (SSRN)', btnPdf: 'PDF', btnGithub: 'GitHub', btnExplorer: 'Paper Explorer (1,167)', btnBib: 'BibTeX',
     viewFig1: 'View Fig. 1 ↗',
     fig1Cap: 'Figure 1 — Every grounding task maps a query to checkable geometry through four design stages: Look, Link, Learn, and Loop.',
     coverCap: 'Cover — One query, one catch: Locus the chameleon illustrates Look (native lens), Link (tongue pins geometry), Learn (verifiable target), and Loop (memory & look-again eye).',
@@ -749,7 +750,7 @@ const UI = {
     resTitle: '1,167-Paper Explorer & Full Survey PDF',
     resDesc: 'Browse the filterable 1,167-paper database by Link family (A–D), setting (Image, Video, 3D, Audio, GUI, Remote, Medical, Embodied), and era, or download the compiled LaTeX monograph PDF.',
     copyBib: 'Copy BibTeX', copiedBib: 'Copied ✓', copyFail: 'Copy manually',
-    enHomeBtn: 'Paper Explorer (1,167)', dlPdfBtn: 'Download PDF',
+    enHomeBtn: 'Paper Explorer (1,167)', dlSsrnBtn: 'SSRN (DOI)', dlPdfBtn: 'Download PDF',
     footerLeft: 'From Semantics to Geometry · Ming Dai · 2026',
     footerRight: 'Four orthogonal stages (Look, Link, Learn, Loop) · Compare systems under a stated Look & Loop budget.'
   },
@@ -762,7 +763,7 @@ const UI = {
     heroSub: '从语义到几何：多模态接地感知技术综述（Multimodal Grounded Perception）',
     heroAuthorNote: '· 四阶段正交分类（Look · Link · Learn · Loop）· 6 类输出接口',
     heroAbstract: '多模态接地感知（Grounded Perception）要求模型用<strong>可核验的几何结果</strong>（点、框、像素掩码、视频时空管或 3D 区域）回答语言或视觉提问。MLLM 打破了指代分割、视觉定位、视频目标分割、3D、音视频与 GUI 定位的社区壁垒，将它们统一成同一个核心问题：<strong>语义推理（“哪一个”）在哪里结束，几何定位（“在哪里”）从哪里开始</strong>。本综述按机制将任何系统拆解为四个近乎正交的设计选择：<strong>Look 看清（§3）</strong>、<strong>Link 画准（§4）</strong>、<strong>Learn 教好（§5）</strong>与 <strong>Loop 记/看/改（§6）</strong>。',
-    btnPdf: '下载论文 PDF', btnGithub: 'GitHub 仓库', btnExplorer: '论文检索库 (1,167)', btnBib: '复制 BibTeX',
+    btnSsrn: '阅读论文 (SSRN)', btnPdf: 'PDF', btnGithub: 'GitHub 仓库', btnExplorer: '论文检索库 (1,167)', btnBib: '复制 BibTeX',
     viewFig1: '查看概念图 Fig. 1 ↗',
     fig1Cap: 'Figure 1 — 全领域一图概览：所有接地感知任务都把多模态查询映射为可校验几何输出，核心由 Look / Link / Learn / Loop 四个设计阶段决定。',
     coverCap: '封面图 — 一次提问，一次精准捕获：变色龙 Locus 分别象征 Look（高清单眼镜）、Link（精准点位舌头）、Learn（可验证靶盘）与 Loop（旋转追踪与复查之眼）。',
@@ -891,7 +892,7 @@ const UI = {
     resTitle: '1,167 篇交互检索库与完整论文 PDF',
     resDesc: '支持按 Link 接口家族（A–D）、场景（图像/视频/3D/音画/GUI/遥感/医疗/具身）与年代实时筛选全部 1,167 篇文献，或下载完整编译版 PDF。',
     copyBib: '复制 BibTeX', copiedBib: '已复制 ✓', copyFail: '请手动复制',
-    enHomeBtn: '论文检索库 (1,167)', dlPdfBtn: '下载论文 PDF',
+    enHomeBtn: '论文检索库 (1,167)', dlSsrnBtn: 'SSRN (DOI)', dlPdfBtn: '下载论文 PDF',
     footerLeft: 'From Semantics to Geometry · Ming Dai · 2026',
     footerRight: '四阶段正交框架（Look · Link · Learn · Loop）· 任何分数都应在声明 Look 与 Loop 预算后比较。'
   }
@@ -1491,6 +1492,7 @@ function renderChrome() {
     <div><h4>${t.resTitle}</h4><p>${t.resDesc}</p></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       <button class="act-btn primary" id="copyBib">${t.copyBib}</button>
+      <a class="act-btn" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7781005" target="_blank" rel="noopener">${t.dlSsrnBtn}</a>
       <a class="act-btn" href="index.html#papers">${t.enHomeBtn}</a>
       <a class="act-btn" href="paper/multimodal-grounded-perception-survey.pdf">${t.dlPdfBtn}</a>
     </div>`;
@@ -1514,7 +1516,9 @@ function renderHero() {
         <div class="hero-author">Ming Dai <span>${t.heroAuthorNote}</span></div>
         <p class="hero-abstract">${t.heroAbstract}</p>
         <div class="hero-actions">
-          <a class="act-btn primary" href="paper/multimodal-grounded-perception-survey.pdf">${t.btnPdf}</a>
+          <a class="act-btn primary" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7781005" target="_blank" rel="noopener">${t.btnSsrn}</a>
+          <a class="act-btn" href="https://doi.org/10.2139/ssrn.7781005" target="_blank" rel="noopener">DOI</a>
+          <a class="act-btn" href="paper/multimodal-grounded-perception-survey.pdf">${t.btnPdf}</a>
           <a class="act-btn" href="https://github.com/Dmmm1997/awesome-multimodal-perception" target="_blank" rel="noopener">${t.btnGithub}</a>
           <a class="act-btn" href="index.html#papers">${t.btnExplorer}</a>
           <a class="act-btn" href="#cite">${t.btnBib}</a>
